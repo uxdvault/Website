@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Layers, Zap } from 'lucide-react';
 import { HERO_CANDIDATES, type HeroCandidate } from '../data/siteData';
 import { CandidateCard } from './CandidateCard';
+import { DynamicHeadline } from './DynamicHeadline';
 
 interface HeroSectionProps {
   onOpenHire: () => void;
@@ -112,14 +113,8 @@ export function HeroSection({
               </span>
             </div>
 
-            {/* B. Main Headline (Poppins Medium + Instrument Serif Italic) */}
-            <h1 className="mt-6 max-w-[600px] text-balance text-[40px] font-medium leading-[1.03] tracking-[-0.032em] text-white sm:text-[52px] lg:text-[52px] xl:text-[62px]">
-              Hire Exceptional Designers for{' '}
-              <span className="font-serif text-[1.12em] font-normal italic leading-[0.95] tracking-[-0.01em] text-[#E5E5E5] whitespace-nowrap">
-                Your Team
-              </span>
-              .
-            </h1>
+            {/* B. Dynamic Rotating Headline (Poppins Medium + Instrument Serif Italic) */}
+            <DynamicHeadline />
 
             {/* C. Supporting Description */}
             <p className="mt-6 max-w-[520px] text-[16px] font-normal leading-[1.6] text-[#B8B8B8] sm:text-[17px] lg:text-[16.5px] xl:text-[17.5px]">

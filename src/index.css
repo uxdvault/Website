@@ -260,6 +260,38 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
+@keyframes uxdHeadlineEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 72%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes uxdHeadlineExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -72%, 0);
+  }
+}
+
+.uxd-headline-enter {
+  animation: uxdHeadlineEnter 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.uxd-headline-exit {
+  animation: uxdHeadlineExit 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -275,7 +307,9 @@
 
   .uxd-scroll-col-single,
   .uxd-scroll-col-up,
-  .uxd-scroll-col-down {
+  .uxd-scroll-col-down,
+  .uxd-headline-enter,
+  .uxd-headline-exit {
     animation: none;
     transform: none;
   }
