@@ -3,9 +3,9 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   DESIGN_CATEGORIES,
   NAV_ITEMS,
-  PROCESS_STEPS,
   type DesignCategoryId,
 } from '../data/siteData';
+import { HowItWorksDashboard } from './HowItWorksDashboard';
 
 interface PageSectionsProps {
   onOpenHire: (preselectedRole?: string) => void;
@@ -206,49 +206,8 @@ export function PageSections({ onOpenHire, onOpenExplore }: PageSectionsProps) {
         </div>
       </section>
 
-      {/* How It Works */}
-      <section
-        id="how-it-works"
-        aria-label="How It Works"
-        className="scroll-mt-24 border-t border-[#202020] py-20 lg:py-24"
-      >
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-8">
-          <div className="max-w-[600px]">
-            <p className="text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#B8B8B8]">
-              How It Works
-            </p>
-            <h2 className="mt-3 text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.028em] text-white sm:text-[40px]">
-              A focused three-step{' '}
-              <span className="font-serif text-[1.1em] font-normal italic text-[#E5E5E5]">
-                portfolio-first
-              </span>{' '}
-              process.
-            </h2>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
-            {PROCESS_STEPS.map((step) => (
-              <div
-                key={step.index}
-                className="flex flex-col border-t border-[#303030] pt-6"
-              >
-                <span className="text-[12px] font-medium tabular-nums text-white">
-                  {step.index}
-                </span>
-                <h3 className="mt-3 text-[19px] font-medium tracking-[-0.015em] text-white">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#B8B8B8]">
-                  {step.description}
-                </p>
-                <p className="mt-4 text-[12.5px] text-[#858585]">
-                  Output: {step.deliverable}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* How It Works – Animated Candidate Dashboard */}
+      <HowItWorksDashboard onSubmitResume={() => onOpenExplore('submit')} />
 
       {/* About & Conversion Band */}
       <section

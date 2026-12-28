@@ -63,21 +63,21 @@ export function HeroSection({
       {/* Soft Monochromatic Light Planes Behind Glass Candidate Columns */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[6%] top-[17%] z-0 hidden h-[260px] w-[280px] rounded-full bg-white/[0.18] blur-[95px] lg:block"
+        className="pointer-events-none absolute right-[8%] top-[16%] z-0 hidden h-[270px] w-[300px] rounded-full bg-white/[0.18] blur-[95px] lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[13%] right-[14%] z-0 hidden h-[290px] w-[320px] rounded-full bg-white/[0.13] blur-[108px] lg:block"
+        className="pointer-events-none absolute bottom-[12%] right-[18%] z-0 hidden h-[300px] w-[340px] rounded-full bg-white/[0.13] blur-[110px] lg:block"
       />
 
       {/* Crisp Subtle Geometric Ring Behind Columns for Visible Glass Refraction */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] top-1/2 z-0 hidden h-[430px] w-[430px] -translate-y-1/2 rounded-full border border-white/[0.12] lg:block"
+        className="pointer-events-none absolute right-[6%] top-1/2 z-0 hidden h-[450px] w-[450px] -translate-y-1/2 rounded-full border border-white/[0.12] lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] top-1/2 z-0 hidden h-[260px] w-[260px] -translate-y-1/2 rounded-full bg-gradient-to-tr from-white/[0.14] via-white/[0.04] to-transparent lg:block"
+        className="pointer-events-none absolute right-[13%] top-1/2 z-0 hidden h-[270px] w-[270px] -translate-y-1/2 rounded-full bg-gradient-to-tr from-white/[0.14] via-white/[0.04] to-transparent lg:block"
       />
 
       {/* Thin Curved White/Grey Light Accents Near Bottom */}
@@ -102,8 +102,8 @@ export function HeroSection({
 
       {/* Main Container */}
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[60fr_40fr] lg:gap-10 xl:gap-12">
-          {/* Left Section — 60% Width */}
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-10 xl:gap-12">
+          {/* Left Section — 50% Width */}
           <div className="flex flex-col items-start">
             {/* A. Eyebrow Label Pill */}
             <div className="inline-flex items-center rounded-full border border-[#303030] bg-[#101010]/80 px-4 py-1.5 backdrop-blur-sm">
@@ -113,7 +113,7 @@ export function HeroSection({
             </div>
 
             {/* B. Main Headline (Poppins Medium + Instrument Serif Italic) */}
-            <h1 className="mt-6 max-w-[700px] text-balance text-[40px] font-medium leading-[1.03] tracking-[-0.032em] text-white sm:text-[52px] lg:text-[58px] xl:text-[68px]">
+            <h1 className="mt-6 max-w-[600px] text-balance text-[40px] font-medium leading-[1.03] tracking-[-0.032em] text-white sm:text-[52px] lg:text-[52px] xl:text-[62px]">
               Hire Exceptional Designers for{' '}
               <span className="font-serif text-[1.12em] font-normal italic leading-[0.95] tracking-[-0.01em] text-[#E5E5E5] whitespace-nowrap">
                 Your Team
@@ -122,7 +122,7 @@ export function HeroSection({
             </h1>
 
             {/* C. Supporting Description */}
-            <p className="mt-6 max-w-[560px] text-[16px] font-normal leading-[1.6] text-[#B8B8B8] sm:text-[17.5px] lg:text-[17px] xl:text-[18.5px]">
+            <p className="mt-6 max-w-[520px] text-[16px] font-normal leading-[1.6] text-[#B8B8B8] sm:text-[17px] lg:text-[16.5px] xl:text-[17.5px]">
               Discover skilled design talent, review their capabilities and connect with
               the right professionals for your product and business goals.
             </p>
@@ -169,11 +169,11 @@ export function HeroSection({
             </ul>
           </div>
 
-          {/* Right Section — 40% Width 2-Column Candidate Showcase */}
+          {/* Right Section — 50% Width 2-Column Candidate Showcase */}
           <div className="relative flex w-full flex-col">
-            <div className="flex items-center gap-2.5">
-              {/* Desktop & Tablet: 2-Column Infinite Up & Down Auto-Scroll inside 40% */}
-              <div className="uxd-marquee-mask hidden h-[570px] min-w-0 flex-1 grid-cols-2 gap-3 overflow-hidden md:grid xl:h-[630px] xl:gap-3.5">
+            <div className="flex items-center gap-3">
+              {/* Desktop & Tablet: 2-Column Infinite Up & Down Auto-Scroll inside 50% */}
+              <div className="uxd-marquee-mask hidden h-[580px] min-w-0 flex-1 grid-cols-2 gap-3.5 overflow-hidden md:grid xl:h-[640px] xl:gap-4">
                 {/* Column 1 — Auto-scrolls UP */}
                 <div className="uxd-marquee-col h-full overflow-hidden">
                   <div className="uxd-scroll-col-up flex flex-col">
@@ -183,10 +183,10 @@ export function HeroSection({
                       HERO_CANDIDATES[0],
                       HERO_CANDIDATES[2],
                     ].map((candidate, idx) => (
-                      <div key={`col-up-${candidate.id}-${idx}`} className="pb-2.5 xl:pb-3">
+                      <div key={`col-up-${candidate.id}-${idx}`} className="pb-3.5 xl:pb-4">
                         <CandidateCard
                           candidate={candidate}
-                          density="compact"
+                          density="regular"
                           onSelect={onSelectCandidate}
                         />
                       </div>
@@ -203,10 +203,10 @@ export function HeroSection({
                       HERO_CANDIDATES[1],
                       HERO_CANDIDATES[3],
                     ].map((candidate, idx) => (
-                      <div key={`col-down-${candidate.id}-${idx}`} className="pb-2.5 xl:pb-3">
+                      <div key={`col-down-${candidate.id}-${idx}`} className="pb-3.5 xl:pb-4">
                         <CandidateCard
                           candidate={candidate}
-                          density="compact"
+                          density="regular"
                           onSelect={onSelectCandidate}
                         />
                       </div>
@@ -223,8 +223,8 @@ export function HeroSection({
                 title="Browse more candidate profiles"
                 className="group hidden shrink-0 cursor-pointer flex-col items-center justify-center py-6 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/50 md:flex"
               >
-                <div className="relative h-36 w-[2px] overflow-hidden rounded-full bg-[#242424]">
-                  <div className="absolute inset-x-0 top-0 h-12 rounded-full bg-white/85 transition-transform duration-300 group-hover:translate-y-8" />
+                <div className="relative h-40 w-[2px] overflow-hidden rounded-full bg-[#242424]">
+                  <div className="absolute inset-x-0 top-0 h-14 rounded-full bg-white/85 transition-transform duration-300 group-hover:translate-y-8" />
                 </div>
               </button>
             </div>
