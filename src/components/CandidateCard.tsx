@@ -1,17 +1,14 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import type { HeroCandidate } from '../data/siteData';
 
 interface CandidateCardProps {
   candidate: HeroCandidate;
-  onSelect: (candidate: HeroCandidate) => void;
   density?: 'regular' | 'compact';
   className?: string;
 }
 
 export function CandidateCard({
   candidate,
-  onSelect,
   density = 'regular',
   className = '',
 }: CandidateCardProps) {
@@ -20,20 +17,11 @@ export function CandidateCard({
 
   return (
     <article
-      onClick={() => onSelect(candidate)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(candidate);
-        }
-      }}
-      aria-label={`View sample profile for ${candidate.name}, ${candidate.role}`}
+      aria-label={`${candidate.name}, ${candidate.role}`}
       style={{
         background: `linear-gradient(155deg, ${candidate.gradientFrom} 0%, ${candidate.gradientTo} 100%)`,
       }}
-      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] border border-white/45 text-[#111111] shadow-[0_22px_54px_-22px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.68)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white/80 hover:shadow-[0_30px_64px_-20px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.85)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/45 text-[#111111] shadow-[0_22px_54px_-22px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.68)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white/80 hover:shadow-[0_30px_64px_-20px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.85)] ${
         compact ? 'min-h-[290px] p-3.5' : 'min-h-[348px] p-4.5 sm:min-h-[364px] sm:p-5'
       } ${className}`}
     >
@@ -111,29 +99,18 @@ export function CandidateCard({
           {candidate.description}
         </p>
 
-        {/* Bottom Row: Three Skill Tags + Circular Action Icon */}
-        <div className="mt-3 flex items-end justify-between gap-2 pt-2 border-t border-black/[0.1]">
-          <div className="flex flex-wrap items-center gap-1">
-            {candidate.skills.map((skill) => (
-              <span
-                key={skill}
-                className={`whitespace-nowrap rounded-full border border-black/[0.08] bg-white/62 font-medium text-[#141414] backdrop-blur-md ${
-                  compact ? 'px-2 py-0.5 text-[8.5px]' : 'px-2.5 py-0.5 text-[9.5px]'
-                }`}
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
-
-          <span
-            aria-hidden="true"
-            className={`inline-flex shrink-0 items-center justify-center rounded-full bg-[#111111] text-white shadow-sm transition-transform duration-200 group-hover:scale-105 ${
-              compact ? 'h-7 w-7' : 'h-8.5 w-8.5'
-            }`}
-          >
-            <ArrowUpRight className={compact ? 'h-3.5 w-3.5' : 'h-4 w-4'} strokeWidth={1.9} />
-          </span>
+        {/* Bottom Row: Three Skill Tags */}
+        <div className="mt-3 flex flex-wrap items-center gap-1 border-t border-black/[0.1] pt-2.5">
+          {candidate.skills.map((skill) => (
+            <span
+              key={skill}
+              className={`whitespace-nowrap rounded-full border border-black/[0.08] bg-white/62 font-medium text-[#141414] backdrop-blur-md ${
+                compact ? 'px-2 py-0.5 text-[8.5px]' : 'px-2.5 py-0.5 text-[9.5px]'
+              }`}
+            >
+              {skill}
+            </span>
+          ))}
         </div>
       </div>
     </article>

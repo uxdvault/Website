@@ -44,7 +44,6 @@ export default function App() {
         <HeroSection
           onOpenHire={() => handleOpenHire()}
           onOpenExplore={handleOpenExplore}
-          onSelectCandidate={setSelectedCandidate}
         />
         <PageSections onOpenHire={handleOpenHire} onOpenExplore={handleOpenExplore} />
       </main>

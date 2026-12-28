@@ -183,86 +183,88 @@ export function CompanyNetworkSection({
       ref={sectionRef}
       id="network"
       aria-label="Company Network and Talent Reach"
-      className="relative overflow-hidden bg-[#EFF5E8] py-4 sm:py-5"
+      className="relative overflow-hidden bg-[#EFF5E8] py-16 sm:py-24 lg:py-28"
     >
       {/* Full-Bleed 5-Row Animated White Tile Wall on Pastel Sage-Mint Canvas */}
       <div
         aria-hidden="true"
-        className="uxd-logo-wall relative flex w-full flex-col gap-2.5 sm:gap-3.5"
+        className="uxd-logo-wall pointer-events-none absolute inset-0 flex flex-col justify-center gap-2.5 overflow-hidden sm:gap-3.5"
       >
         <MarqueeRow tiles={ROW_1} animationClass="uxd-logo-row-1" />
         <MarqueeRow tiles={ROW_2} animationClass="uxd-logo-row-2" />
         <MarqueeRow tiles={ROW_3} animationClass="uxd-logo-row-3" />
         <MarqueeRow tiles={ROW_4} animationClass="uxd-logo-row-4" />
         <MarqueeRow tiles={ROW_5} animationClass="uxd-logo-row-5" />
+      </div>
 
-        {/* Center Pale Sage-Mint Fade Scrim (Matches Shiprocket Reference) */}
-        <div
-          className="pointer-events-none absolute inset-0 z-10"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(239, 245, 232, 0) 0%, rgba(239, 245, 232, 0.14) 18%, rgba(239, 245, 232, 0.94) 30%, rgba(239, 245, 232, 0.99) 50%, rgba(239, 245, 232, 0.94) 70%, rgba(239, 245, 232, 0.14) 82%, rgba(239, 245, 232, 0) 100%)',
-          }}
-        />
+      {/* Center Pale Sage-Mint Fade Scrim (Matches Shiprocket Reference) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(239, 245, 232, 0) 0%, rgba(239, 245, 232, 0.14) 16%, rgba(239, 245, 232, 0.94) 28%, rgba(239, 245, 232, 0.99) 50%, rgba(239, 245, 232, 0.94) 72%, rgba(239, 245, 232, 0.14) 84%, rgba(239, 245, 232, 0) 100%)',
+        }}
+      />
 
-        {/* Extra Soft Center Vignette on Narrow Mobile Screens */}
-        <div
-          className="pointer-events-none absolute inset-0 z-10 sm:hidden"
-          style={{
-            background:
-              'radial-gradient(ellipse 84% 72% at 50% 50%, rgba(239, 245, 232, 0.98) 0%, rgba(239, 245, 232, 0.9) 55%, rgba(239, 245, 232, 0.35) 100%)',
-          }}
-        />
+      {/* Extra Soft Center Vignette on Narrow Mobile Screens */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 sm:hidden"
+        style={{
+          background:
+            'radial-gradient(ellipse 88% 76% at 50% 50%, rgba(239, 245, 232, 0.98) 0%, rgba(239, 245, 232, 0.9) 58%, rgba(239, 245, 232, 0.35) 100%)',
+        }}
+      />
 
-        {/* Prominent Centered Content Overlay */}
-        <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center px-5">
-          <div className="mx-auto max-w-[620px] text-center">
-            <h2 className="text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#1A1D1B] sm:text-[42px] lg:text-[52px]">
-              <span className="block">
-                <span
-                  aria-label="6,000+ Design Candidates."
-                  className={`uxd-gradient-stat inline-block pb-[0.04em] font-bold tracking-[-0.035em] tabular-nums transition-all duration-700 ease-out ${
-                    isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2.5 opacity-0'
-                  }`}
-                >
-                  <span aria-hidden="true">
-                    {candidateCount.toLocaleString('en-US')}+ Design Candidates.
-                  </span>
+      {/* Prominent Centered Content (In Normal Flow so Nothing Ever Clips) */}
+      <div className="relative z-20 mx-auto flex min-h-[380px] max-w-[1360px] items-center justify-center px-6 py-8 sm:min-h-[440px] sm:px-10 sm:py-12">
+        <div className="mx-auto max-w-[780px] text-center">
+          <h2 className="text-[28px] font-medium leading-[1.1] tracking-[-0.03em] text-[#1A1D1B] sm:text-[42px] lg:text-[50px]">
+            <span className="block">
+              <span
+                aria-label="6,000+ Design Candidates."
+                className={`inline-block font-bold tracking-[-0.035em] text-[#111111] tabular-nums transition-all duration-700 ease-out lg:whitespace-nowrap ${
+                  isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2.5 opacity-0'
+                }`}
+              >
+                <span aria-hidden="true">
+                  {candidateCount.toLocaleString('en-US')}+ Design Candidates.
                 </span>
               </span>
-              <span className="mt-1 block tabular-nums">100+ Companies.</span>
-              <span className="mt-1.5 block font-serif text-[1.15em] font-normal italic leading-[0.98] tracking-[-0.01em] text-[#5B625D]">
-                One Design Network.
-              </span>
-            </h2>
+            </span>
+            <span className="mt-1.5 block tabular-nums">100+ Companies.</span>
+            <span className="mt-1.5 block font-serif text-[1.15em] font-normal italic leading-[0.98] tracking-[-0.01em] text-[#5B625D]">
+              One Design Network.
+            </span>
+          </h2>
 
-            <p className="mx-auto mt-4 max-w-[460px] text-[13.5px] leading-[1.6] text-[#555C57] sm:mt-5 sm:text-[15.5px]">
-              Connecting talented design professionals with hiring companies across India
-              and the Gulf countries.
-            </p>
+          <p className="mx-auto mt-5 max-w-[490px] text-[14px] leading-[1.65] text-[#555C57] sm:mt-6 sm:text-[15.5px]">
+            Connecting talented design professionals with hiring companies across India
+            and the Gulf countries.
+          </p>
 
-            {/* Clean Hairline Outline Pill Buttons Matching Reference */}
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7">
-              <button
-                type="button"
-                onClick={onOpenExplore}
-                className="inline-flex h-[42px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#1A1D1B] bg-transparent px-6 text-[13px] font-medium text-[#1A1D1B] transition-colors duration-150 hover:bg-[#1A1D1B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1D1B]"
-              >
-                Explore Talent
-              </button>
-              <button
-                type="button"
-                onClick={onOpenHire}
-                className="inline-flex h-[42px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#1A1D1B] bg-transparent px-6 text-[13px] font-medium text-[#1A1D1B] transition-colors duration-150 hover:bg-[#1A1D1B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1D1B]"
-              >
-                Hire a Designer
-              </button>
-            </div>
-
-            <p className="mt-4 text-[11px] text-[#6B726D]">
-              Industry sectors represented · Replace tiles with approved partner logos
-            </p>
+          {/* Clean Hairline Outline Pill Buttons Matching Reference */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
+            <button
+              type="button"
+              onClick={onOpenExplore}
+              className="inline-flex h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#1A1D1B] bg-transparent px-6 text-[13.5px] font-medium text-[#1A1D1B] transition-colors duration-150 hover:bg-[#1A1D1B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1D1B]"
+            >
+              Explore Talent
+            </button>
+            <button
+              type="button"
+              onClick={onOpenHire}
+              className="inline-flex h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#1A1D1B] bg-transparent px-6 text-[13.5px] font-medium text-[#1A1D1B] transition-colors duration-150 hover:bg-[#1A1D1B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1D1B]"
+            >
+              Hire a Designer
+            </button>
           </div>
+
+          <p className="mt-5 text-[11.5px] text-[#6B726D]">
+            Industry sectors represented · Replace tiles with approved partner logos
+          </p>
         </div>
       </div>
     </section>

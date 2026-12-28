@@ -1,19 +1,17 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Layers, Zap } from 'lucide-react';
-import { HERO_CANDIDATES, type HeroCandidate } from '../data/siteData';
+import { HERO_CANDIDATES } from '../data/siteData';
 import { CandidateCard } from './CandidateCard';
 import { DynamicHeadline } from './DynamicHeadline';
 
 interface HeroSectionProps {
   onOpenHire: () => void;
   onOpenExplore: (initialTab?: 'talent' | 'opportunities' | 'submit') => void;
-  onSelectCandidate: (candidate: HeroCandidate) => void;
 }
 
 export function HeroSection({
   onOpenHire,
   onOpenExplore,
-  onSelectCandidate,
 }: HeroSectionProps) {
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -139,12 +137,12 @@ export function HeroSection({
             <ul className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px] font-normal text-[#B8B8B8] sm:text-[14.5px]">
               <li className="flex items-center gap-2 whitespace-nowrap">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-white" strokeWidth={1.6} />
-                <span>Curated Talent</span>
+                <span>6,000+ Design Candidates</span>
               </li>
               <li aria-hidden="true" className="hidden h-3.5 w-px bg-[#303030] sm:block" />
               <li className="flex items-center gap-2 whitespace-nowrap">
                 <Layers className="h-4 w-4 shrink-0 text-white" strokeWidth={1.6} />
-                <span>Portfolio-First Review</span>
+                <span>Portfolio-Based Review</span>
               </li>
               <li aria-hidden="true" className="hidden h-3.5 w-px bg-[#303030] sm:block" />
               <li className="flex items-center gap-2 whitespace-nowrap">
@@ -159,40 +157,38 @@ export function HeroSection({
             <div className="flex items-center gap-3">
               {/* Desktop & Tablet: 2-Column Infinite Up & Down Auto-Scroll inside 50% */}
               <div className="uxd-marquee-mask hidden h-[580px] min-w-0 flex-1 grid-cols-2 gap-3.5 overflow-hidden md:grid xl:h-[640px] xl:gap-4">
-                {/* Column 1 — Auto-scrolls UP */}
+                {/* Column 1 — Auto-scrolls UP (Arjun + Priya) */}
                 <div className="uxd-marquee-col h-full overflow-hidden">
                   <div className="uxd-scroll-col-up flex flex-col">
                     {[
                       HERO_CANDIDATES[0],
-                      HERO_CANDIDATES[2],
+                      HERO_CANDIDATES[1],
                       HERO_CANDIDATES[0],
-                      HERO_CANDIDATES[2],
+                      HERO_CANDIDATES[1],
                     ].map((candidate, idx) => (
                       <div key={`col-up-${candidate.id}-${idx}`} className="pb-3.5 xl:pb-4">
                         <CandidateCard
                           candidate={candidate}
                           density="regular"
-                          onSelect={onSelectCandidate}
                         />
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Column 2 — Auto-scrolls DOWN */}
+                {/* Column 2 — Auto-scrolls DOWN (Sneha + Rohan) */}
                 <div className="uxd-marquee-col h-full overflow-hidden">
                   <div className="uxd-scroll-col-down flex flex-col">
                     {[
-                      HERO_CANDIDATES[1],
                       HERO_CANDIDATES[3],
-                      HERO_CANDIDATES[1],
+                      HERO_CANDIDATES[2],
                       HERO_CANDIDATES[3],
+                      HERO_CANDIDATES[2],
                     ].map((candidate, idx) => (
                       <div key={`col-down-${candidate.id}-${idx}`} className="pb-3.5 xl:pb-4">
                         <CandidateCard
                           candidate={candidate}
                           density="regular"
-                          onSelect={onSelectCandidate}
                         />
                       </div>
                     ))}
@@ -226,10 +222,7 @@ export function HeroSection({
                     key={candidate.id}
                     className="w-[84vw] max-w-[340px] shrink-0 snap-start"
                   >
-                    <CandidateCard
-                      candidate={candidate}
-                      onSelect={onSelectCandidate}
-                    />
+                    <CandidateCard candidate={candidate} />
                   </div>
                 ))}
               </div>
@@ -254,7 +247,7 @@ export function HeroSection({
 
             {/* Subtle Sample Profiles Note */}
             <p className="mt-3.5 text-left text-[11.5px] text-[#858585] md:pr-8 md:text-right">
-              Sample candidate profiles shown for visual concept. Click any card to preview.
+              Sample candidate profiles shown for visual concept.
             </p>
           </div>
         </div>

@@ -390,37 +390,6 @@
   animation-play-state: paused;
 }
 
-@keyframes uxdGradientFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.uxd-gradient-stat {
-  background-image: linear-gradient(
-    110deg,
-    #111915 0%,
-    #1e4d37 22%,
-    #3d835c 45%,
-    #162d22 68%,
-    #2d6d4c 86%,
-    #111915 100%
-  );
-  background-size: 240% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: uxdGradientFlow 6.5s ease-in-out infinite;
-  will-change: background-position;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -444,10 +413,8 @@
   .uxd-logo-row-3,
   .uxd-logo-row-4,
   .uxd-logo-row-5,
-  .uxd-gradient-stat,
   .uxd-float-subtle {
     animation: none;
     transform: none;
-    background-position: 20% 50%;
   }
 }
