@@ -18,8 +18,10 @@ export interface NavItem {
 
 export interface HeroCandidate {
   id: string;
+  number: string;
   name: string;
   role: string;
+  categoryLabel: string;
   experience: string;
   category: Exclude<DesignCategoryId, 'all'>;
   categoryIcon: 'layers' | 'pen-tool' | 'code' | 'image';
@@ -27,6 +29,8 @@ export interface HeroCandidate {
   skills: string[];
   photoUrl: string;
   previewType: PortfolioPreviewType;
+  gradientFrom: string;
+  gradientTo: string;
   highlighted?: boolean;
   location: string;
   availability: string;
@@ -71,8 +75,10 @@ export const NAV_ITEMS: NavItem[] = [
 export const HERO_CANDIDATES: HeroCandidate[] = [
   {
     id: 'arjun-mehta',
+    number: '01',
     name: 'Arjun Mehta',
     role: 'Product Designer',
+    categoryLabel: 'Product Design',
     experience: '4+ Years Experience',
     category: 'product-design',
     categoryIcon: 'layers',
@@ -80,6 +86,8 @@ export const HERO_CANDIDATES: HeroCandidate[] = [
     skills: ['SaaS Design', 'UX Research', 'Design Systems'],
     photoUrl: '/src/assets/images/candidate_arjun_mehta_1798463335217.jpg',
     previewType: 'saas-dashboard',
+    gradientFrom: '#B9CCF5',
+    gradientTo: '#DCE5F7',
     highlighted: true,
     location: 'Bengaluru · Remote / Hybrid',
     availability: 'Available · Sample profile',
@@ -92,8 +100,10 @@ export const HERO_CANDIDATES: HeroCandidate[] = [
   },
   {
     id: 'priya-sharma',
+    number: '02',
     name: 'Priya Sharma',
     role: 'UI/UX Designer',
+    categoryLabel: 'UI/UX Design',
     experience: '3+ Years Experience',
     category: 'ui-ux-design',
     categoryIcon: 'pen-tool',
@@ -101,6 +111,8 @@ export const HERO_CANDIDATES: HeroCandidate[] = [
     skills: ['UX Design', 'User Flows', 'Prototyping'],
     photoUrl: '/src/assets/images/candidate_priya_sharma_1798463334190.jpg',
     previewType: 'mobile-ui',
+    gradientFrom: '#E9C5D6',
+    gradientTo: '#F4DCE7',
     location: 'Mumbai · Remote / Hybrid',
     availability: 'Open to full-time · Sample profile',
     bio: 'UI/UX designer specializing in mobile-first consumer products, structured user journeys, and rapid interactive prototyping validated with real users.',
@@ -112,8 +124,10 @@ export const HERO_CANDIDATES: HeroCandidate[] = [
   },
   {
     id: 'rohan-kapoor',
+    number: '03',
     name: 'Rohan Kapoor',
     role: 'Web Designer',
+    categoryLabel: 'Web Design',
     experience: '5+ Years Experience',
     category: 'web-design',
     categoryIcon: 'code',
@@ -121,6 +135,8 @@ export const HERO_CANDIDATES: HeroCandidate[] = [
     skills: ['Web Design', 'WordPress', 'Figma'],
     photoUrl: '/src/assets/images/candidate_rohan_kapoor_1798463336882.jpg',
     previewType: 'web-layout',
+    gradientFrom: '#BDE46C',
+    gradientTo: '#D9EDA4',
     location: 'New Delhi · Remote',
     availability: 'Available · Sample profile',
     bio: 'Web designer bridging editorial layout craft with responsive front-end execution, helping startups ship clear marketing sites that convert.',
@@ -132,8 +148,10 @@ export const HERO_CANDIDATES: HeroCandidate[] = [
   },
   {
     id: 'sneha-rao',
+    number: '04',
     name: 'Sneha Rao',
     role: 'Visual Designer',
+    categoryLabel: 'Visual Design',
     experience: '4+ Years Experience',
     category: 'visual-design',
     categoryIcon: 'image',
@@ -141,6 +159,8 @@ export const HERO_CANDIDATES: HeroCandidate[] = [
     skills: ['Branding', 'Visual Design', 'Creative Design'],
     photoUrl: '/src/assets/images/candidate_sneha_rao_1798463335424.jpg',
     previewType: 'brand-type',
+    gradientFrom: '#F5C5A7',
+    gradientTo: '#F9DFCB',
     location: 'Hyderabad · Remote / Hybrid',
     availability: 'Open to full-time · Sample profile',
     bio: 'Visual and brand designer crafting crisp typographic hierarchies, identity systems, and cohesive campaign assets across digital product touchpoints.',

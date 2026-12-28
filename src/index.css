@@ -292,6 +292,68 @@
   will-change: transform, opacity;
 }
 
+@keyframes uxdMarqueeLTR {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes uxdMarqueeRTL {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.uxd-logo-row-1 {
+  animation: uxdMarqueeLTR 44s linear infinite;
+  will-change: transform;
+}
+
+.uxd-logo-row-2 {
+  animation: uxdMarqueeRTL 50s linear infinite;
+  will-change: transform;
+}
+
+.uxd-logo-row-3 {
+  animation: uxdMarqueeLTR 39s linear infinite;
+  will-change: transform;
+}
+
+.uxd-logo-row-4 {
+  animation: uxdMarqueeRTL 54s linear infinite;
+  will-change: transform;
+}
+
+.uxd-logo-wall:hover .uxd-logo-row-1,
+.uxd-logo-wall:hover .uxd-logo-row-2,
+.uxd-logo-wall:hover .uxd-logo-row-3,
+.uxd-logo-wall:hover .uxd-logo-row-4 {
+  animation-play-state: paused;
+}
+
+.uxd-logo-wall-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.95) 8%,
+    rgba(0, 0, 0, 1) 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.95) 8%,
+    rgba(0, 0, 0, 1) 92%,
+    transparent 100%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -309,7 +371,11 @@
   .uxd-scroll-col-up,
   .uxd-scroll-col-down,
   .uxd-headline-enter,
-  .uxd-headline-exit {
+  .uxd-headline-exit,
+  .uxd-logo-row-1,
+  .uxd-logo-row-2,
+  .uxd-logo-row-3,
+  .uxd-logo-row-4 {
     animation: none;
     transform: none;
   }

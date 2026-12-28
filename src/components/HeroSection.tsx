@@ -61,24 +61,14 @@ export function HeroSection({
         className="uxd-grid-bg pointer-events-none absolute inset-0 z-0"
       />
 
-      {/* Soft Monochromatic Light Planes Behind Glass Candidate Columns */}
+      {/* Subtle Monochrome Depth Behind Pastel Gradient Candidate Columns */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[8%] top-[16%] z-0 hidden h-[270px] w-[300px] rounded-full bg-white/[0.18] blur-[95px] lg:block"
+        className="pointer-events-none absolute right-[10%] top-[20%] z-0 hidden h-[260px] w-[280px] rounded-full bg-white/[0.06] blur-[110px] lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-[12%] right-[18%] z-0 hidden h-[300px] w-[340px] rounded-full bg-white/[0.13] blur-[110px] lg:block"
-      />
-
-      {/* Crisp Subtle Geometric Ring Behind Columns for Visible Glass Refraction */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[6%] top-1/2 z-0 hidden h-[450px] w-[450px] -translate-y-1/2 rounded-full border border-white/[0.12] lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[13%] top-1/2 z-0 hidden h-[270px] w-[270px] -translate-y-1/2 rounded-full bg-gradient-to-tr from-white/[0.14] via-white/[0.04] to-transparent lg:block"
+        className="pointer-events-none absolute bottom-[14%] right-[18%] z-0 hidden h-[280px] w-[320px] rounded-full bg-white/[0.05] blur-[115px] lg:block"
       />
 
       {/* Thin Curved White/Grey Light Accents Near Bottom */}

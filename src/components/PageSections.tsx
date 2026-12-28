@@ -5,6 +5,7 @@ import {
   NAV_ITEMS,
   type DesignCategoryId,
 } from '../data/siteData';
+import { CompanyNetworkSection } from './CompanyNetworkSection';
 import { HowItWorksDashboard } from './HowItWorksDashboard';
 
 interface PageSectionsProps {
@@ -114,6 +115,9 @@ export function PageSections({ onOpenHire, onOpenExplore }: PageSectionsProps) {
           </div>
         </div>
       </section>
+
+      {/* 3rd Section: Company Network & Talent Reach */}
+      <CompanyNetworkSection />
 
       {/* Design Categories */}
       <section
