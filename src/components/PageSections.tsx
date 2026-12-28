@@ -4,8 +4,10 @@ import {
   DESIGN_CATEGORIES,
   NAV_ITEMS,
   type DesignCategoryId,
+  type HeroCandidate,
 } from '../data/siteData';
 import { CompanyNetworkSection } from './CompanyNetworkSection';
+import { FeaturedDesignersSection } from './FeaturedDesignersSection';
 import { HowItWorksDashboard } from './HowItWorksDashboard';
 
 interface PageSectionsProps {
@@ -14,9 +16,14 @@ interface PageSectionsProps {
     initialTab?: 'talent' | 'opportunities' | 'submit',
     category?: DesignCategoryId,
   ) => void;
+  onSelectDesigner: (candidate: HeroCandidate) => void;
 }
 
-export function PageSections({ onOpenHire, onOpenExplore }: PageSectionsProps) {
+export function PageSections({
+  onOpenHire,
+  onOpenExplore,
+  onSelectDesigner,
+}: PageSectionsProps) {
   const [selectedCategory, setSelectedCategory] = useState<DesignCategoryId>('all');
 
   const visibleCategories =
@@ -121,6 +128,9 @@ export function PageSections({ onOpenHire, onOpenExplore }: PageSectionsProps) {
         onOpenExplore={() => onOpenExplore('talent')}
         onOpenHire={() => onOpenHire()}
       />
+
+      {/* Featured Designers – Expanding Editorial Story Showcase */}
+      <FeaturedDesignersSection onSelectDesigner={onSelectDesigner} />
 
       {/* Design Categories */}
       <section

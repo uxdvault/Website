@@ -45,7 +45,11 @@ export default function App() {
           onOpenHire={() => handleOpenHire()}
           onOpenExplore={handleOpenExplore}
         />
-        <PageSections onOpenHire={handleOpenHire} onOpenExplore={handleOpenExplore} />
+        <PageSections
+          onOpenHire={handleOpenHire}
+          onOpenExplore={handleOpenExplore}
+          onSelectDesigner={setSelectedCandidate}
+        />
       </main>
 
       <CandidateProfileModal
