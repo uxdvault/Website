@@ -21,7 +21,7 @@ export function CandidateCard({
       style={{
         background: `linear-gradient(155deg, ${candidate.gradientFrom} 0%, ${candidate.gradientTo} 100%)`,
       }}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-white/45 text-[#111111] shadow-[0_22px_54px_-22px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.68)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white/80 hover:shadow-[0_30px_64px_-20px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.85)] ${
+      className={`group relative flex flex-col justify-between overflow-hidden rounded-[24px] text-[#111111] shadow-[0_22px_54px_-22px_rgba(0,0,0,0.88)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_30px_64px_-20px_rgba(0,0,0,0.95)] ${
         compact ? 'min-h-[290px] p-3.5' : 'min-h-[348px] p-4.5 sm:min-h-[364px] sm:p-5'
       } ${className}`}
     >

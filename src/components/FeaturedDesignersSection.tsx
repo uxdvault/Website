@@ -356,7 +356,7 @@ export function FeaturedDesignersSection({
                   style={{
                     flex: '6.2 1 0%',
                   }}
-                  className="group relative flex min-w-0 overflow-hidden rounded-[22px] border border-white/45 shadow-[0_26px_64px_-24px_rgba(0,0,0,0.92)] transition-[flex-grow,flex-basis] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:rounded-[24px]"
+                  className="group relative flex min-w-0 overflow-hidden rounded-[22px] shadow-[0_26px_64px_-24px_rgba(0,0,0,0.92)] transition-[flex-grow,flex-basis] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:rounded-[24px]"
                 >
                   {/* LEFT COLUMN (~36%): Full-Height Monochromatic Candidate Portrait */}
                   <div className="relative h-full w-[36%] shrink-0 overflow-hidden bg-[#181818]">
@@ -496,7 +496,7 @@ export function FeaturedDesignersSection({
                   flex: '1 1 0%',
                   background: `linear-gradient(160deg, ${designer.gradientFrom} 0%, ${designer.gradientTo} 100%)`,
                 }}
-                className="group relative flex min-w-[76px] cursor-pointer flex-col items-center justify-between overflow-hidden rounded-[22px] border border-white/40 px-2.5 py-5 text-[#141716] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)] transition-[flex-grow,flex-basis,border-color,transform] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:min-w-[88px] lg:rounded-[24px] lg:py-6"
+                className="group relative flex min-w-[76px] cursor-pointer flex-col items-center justify-between overflow-hidden rounded-[22px] px-2.5 py-5 text-[#141716] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)] transition-[flex-grow,flex-basis,transform] duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:min-w-[88px] lg:rounded-[24px] lg:py-6"
               >
                 {/* Blended Subtle Portrait (15–30% visibility inside pastel gradient) */}
                 {!imgFailed && (
@@ -549,7 +549,7 @@ export function FeaturedDesignersSection({
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <article className="overflow-hidden rounded-[22px] border border-white/45 shadow-[0_24px_56px_-22px_rgba(0,0,0,0.9)]">
+          <article className="overflow-hidden rounded-[22px] shadow-[0_24px_56px_-22px_rgba(0,0,0,0.9)]">
             {/* Portrait Header */}
             <div className="relative h-[300px] w-full overflow-hidden bg-[#181818]">
               {!failedImages[activeDesigner.id] ? (

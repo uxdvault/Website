@@ -283,13 +283,10 @@
 }
 
 .uxd-toast-peach {
-  background: linear-gradient(135deg, rgba(245, 197, 167, 0.92) 0%, rgba(249, 223, 203, 0.94) 100%);
+  background: linear-gradient(135deg, rgba(245, 197, 167, 0.94) 0%, rgba(249, 223, 203, 0.96) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
-    0 16px 36px -14px rgba(32, 20, 12, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  box-shadow: 0 16px 36px -14px rgba(32, 20, 12, 0.3);
 }
 
 @keyframes uxdFloatSubtle {

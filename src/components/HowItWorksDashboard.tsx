@@ -496,12 +496,12 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
                   <div className="mt-6 grid flex-1 grid-cols-1 gap-5 md:grid-cols-[0.94fr_1.06fr]">
                     {/* Candidate Card — SOFT BLUE GRADIENT ONLY ON THE CARD */}
                     <div
-                      className="flex flex-col justify-between rounded-[22px] border border-white/65 p-5 shadow-[0_22px_50px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.75)]"
+                      className="flex flex-col justify-between rounded-[22px] p-5 shadow-[0_22px_50px_-24px_rgba(0,0,0,0.85)]"
                       style={{ backgroundImage: CARD_GRADIENTS.blue }}
                     >
                       <div>
                         <div className="flex items-center gap-4">
-                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[16px] border border-white/80 bg-white/50 shadow-sm">
+                          <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[16px] bg-white/50 shadow-sm">
                             {!photoError ? (
                               <img
                                 src={ALEX_PORTRAIT_URL}
@@ -553,10 +553,10 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
                       </div>
 
                       <div
-                        className={`mt-5 rounded-[14px] border p-3.5 transition-all duration-500 ${
+                        className={`mt-5 rounded-[14px] p-3.5 transition-all duration-500 ${
                           portfolioVisible
-                            ? 'translate-y-0 border-white/80 bg-white/60 opacity-100'
-                            : 'translate-y-2 border-white/40 bg-white/25 opacity-60'
+                            ? 'translate-y-0 bg-white/65 opacity-100'
+                            : 'translate-y-2 bg-white/25 opacity-60'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#495367]">
@@ -762,12 +762,12 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
 
                     {/* Audit Activity Summary Card — SOFT PINK GRADIENT ONLY ON THE CARD */}
                     <div
-                      className="flex flex-col justify-between rounded-[22px] border border-white/65 p-5 shadow-[0_22px_50px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.75)]"
+                      className="flex flex-col justify-between rounded-[22px] p-5 shadow-[0_22px_50px_-24px_rgba(0,0,0,0.85)]"
                       style={{ backgroundImage: CARD_GRADIENTS.pink }}
                     >
                       <div>
                         <div className="flex items-center gap-3 border-b border-[#1A1418]/12 pb-3.5">
-                          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-[12px] border border-white/80 shadow-sm">
+                          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-[12px] shadow-sm">
                             {!photoError ? (
                               <img
                                 src={ALEX_PORTRAIT_URL}
@@ -907,7 +907,7 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
                   <div className="relative mt-6 grid flex-1 grid-cols-1 items-center gap-5 md:grid-cols-[0.82fr_48px_1.18fr] md:gap-0">
                     {/* Candidate Anchor Card — SOFT BLUE GRADIENT ONLY ON THE CARD */}
                     <div
-                      className={`rounded-[22px] border border-white/65 p-5 shadow-[0_22px_50px_-24px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.75)] transition-all duration-500 ${
+                      className={`rounded-[22px] p-5 shadow-[0_22px_50px_-24px_rgba(0,0,0,0.85)] transition-all duration-500 ${
                         candidateCentered
                           ? 'translate-y-0 opacity-100'
                           : 'translate-y-3 opacity-35'
@@ -915,7 +915,7 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
                       style={{ backgroundImage: CARD_GRADIENTS.blue }}
                     >
                       <div className="flex items-center gap-3.5">
-                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[13px] border border-white/80 bg-white/50 shadow-sm">
+                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[13px] bg-white/50 shadow-sm">
                           {!photoError ? (
                             <img
                               src={ALEX_PORTRAIT_URL}
@@ -1042,7 +1042,7 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
                                 : 'translate-x-5 opacity-0'
                             } ${
                               activeMatch
-                                ? 'border-white/75 text-[#182210] shadow-[0_20px_44px_-20px_rgba(189,228,108,0.28),inset_0_1px_0_rgba(255,255,255,0.7)]'
+                                ? 'border-transparent text-[#182210] shadow-[0_20px_44px_-20px_rgba(189,228,108,0.28)]'
                                 : 'border-white/[0.12] bg-white/[0.04] text-white'
                             }`}
                           >
