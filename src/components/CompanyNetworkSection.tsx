@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   Building2,
   Cloud,
@@ -26,42 +27,56 @@ interface NetworkTile {
   markStyle?: 'bold' | 'regular' | 'tracked';
 }
 
-// Sector placeholder tiles structured for easy drop-in replacement with approved partner logos.
+interface CompanyNetworkSectionProps {
+  onOpenExplore: () => void;
+  onOpenHire: () => void;
+}
+
+// Sector placeholder tiles structured for drop-in replacement with approved partner logos.
 // Avoids fabricating unverified client partnerships.
 const ROW_1: NetworkTile[] = [
-  { id: 'r1-1', label: 'SaaS Platforms', icon: Cloud, widthClass: 'w-[148px] sm:w-[190px]', markStyle: 'bold' },
-  { id: 'r1-2', label: 'Fintech', icon: CreditCard, widthClass: 'w-[128px] sm:w-[158px]', markStyle: 'tracked' },
-  { id: 'r1-3', label: 'E-Commerce', icon: ShoppingBag, widthClass: 'w-[144px] sm:w-[184px]', markStyle: 'regular' },
-  { id: 'r1-4', label: 'IT Services', icon: Code2, widthClass: 'w-[136px] sm:w-[172px]', markStyle: 'bold' },
-  { id: 'r1-5', label: 'Product Teams', icon: Layers, widthClass: 'w-[148px] sm:w-[188px]', markStyle: 'regular' },
-  { id: 'r1-6', label: 'Startups', icon: Rocket, widthClass: 'w-[130px] sm:w-[162px]', markStyle: 'bold' },
+  { id: 'r1-1', label: 'SaaS Platforms', icon: Cloud, widthClass: 'w-[144px] sm:w-[178px]', markStyle: 'bold' },
+  { id: 'r1-2', label: 'Fintech', icon: CreditCard, widthClass: 'w-[122px] sm:w-[146px]', markStyle: 'tracked' },
+  { id: 'r1-3', label: 'E-Commerce', icon: ShoppingBag, widthClass: 'w-[138px] sm:w-[170px]', markStyle: 'regular' },
+  { id: 'r1-4', label: 'IT Services', icon: Code2, widthClass: 'w-[130px] sm:w-[160px]', markStyle: 'bold' },
+  { id: 'r1-5', label: 'Product Teams', icon: Layers, widthClass: 'w-[142px] sm:w-[174px]', markStyle: 'regular' },
+  { id: 'r1-6', label: 'Startups', icon: Rocket, widthClass: 'w-[124px] sm:w-[148px]', markStyle: 'bold' },
 ];
 
 const ROW_2: NetworkTile[] = [
-  { id: 'r2-1', label: 'Enterprise', icon: Building2, widthClass: 'w-[138px] sm:w-[176px]', markStyle: 'tracked' },
-  { id: 'r2-2', label: 'Digital Agencies', icon: Compass, widthClass: 'w-[154px] sm:w-[198px]', markStyle: 'regular' },
-  { id: 'r2-3', label: 'Mobile Apps', icon: Smartphone, widthClass: 'w-[136px] sm:w-[170px]', markStyle: 'bold' },
-  { id: 'r2-4', label: 'Tech Systems', icon: Cpu, widthClass: 'w-[140px] sm:w-[178px]', markStyle: 'regular' },
-  { id: 'r2-5', label: 'Design Studios', icon: LayoutGrid, widthClass: 'w-[148px] sm:w-[186px]', markStyle: 'bold' },
-  { id: 'r2-6', label: 'Cloud Tools', icon: Zap, widthClass: 'w-[134px] sm:w-[168px]', markStyle: 'tracked' },
+  { id: 'r2-1', label: 'Enterprise', icon: Building2, widthClass: 'w-[132px] sm:w-[162px]', markStyle: 'tracked' },
+  { id: 'r2-2', label: 'Digital Agencies', icon: Compass, widthClass: 'w-[148px] sm:w-[184px]', markStyle: 'regular' },
+  { id: 'r2-3', label: 'Mobile Apps', icon: Smartphone, widthClass: 'w-[130px] sm:w-[158px]', markStyle: 'bold' },
+  { id: 'r2-4', label: 'Tech Systems', icon: Cpu, widthClass: 'w-[134px] sm:w-[164px]', markStyle: 'regular' },
+  { id: 'r2-5', label: 'Design Studios', icon: LayoutGrid, widthClass: 'w-[142px] sm:w-[172px]', markStyle: 'bold' },
+  { id: 'r2-6', label: 'Cloud Tools', icon: Zap, widthClass: 'w-[126px] sm:w-[154px]', markStyle: 'tracked' },
 ];
 
 const ROW_3: NetworkTile[] = [
-  { id: 'r3-1', label: 'Retail Tech', icon: Package, widthClass: 'w-[136px] sm:w-[172px]', markStyle: 'bold' },
-  { id: 'r3-2', label: 'Global Teams', icon: Globe, widthClass: 'w-[142px] sm:w-[182px]', markStyle: 'regular' },
-  { id: 'r3-3', label: 'Security SaaS', icon: Shield, widthClass: 'w-[144px] sm:w-[186px]', markStyle: 'tracked' },
-  { id: 'r3-4', label: 'Creative Labs', icon: Sparkles, widthClass: 'w-[142px] sm:w-[180px]', markStyle: 'bold' },
-  { id: 'r3-5', label: 'B2B Products', icon: Layers, widthClass: 'w-[140px] sm:w-[178px]', markStyle: 'regular' },
-  { id: 'r3-6', label: 'Payments', icon: CreditCard, widthClass: 'w-[132px] sm:w-[164px]', markStyle: 'bold' },
+  { id: 'r3-1', label: 'Retail Tech', icon: Package, widthClass: 'w-[128px] sm:w-[158px]', markStyle: 'bold' },
+  { id: 'r3-2', label: 'Global Teams', icon: Globe, widthClass: 'w-[136px] sm:w-[168px]', markStyle: 'regular' },
+  { id: 'r3-3', label: 'Security SaaS', icon: Shield, widthClass: 'w-[138px] sm:w-[172px]', markStyle: 'tracked' },
+  { id: 'r3-4', label: 'Creative Labs', icon: Sparkles, widthClass: 'w-[136px] sm:w-[166px]', markStyle: 'bold' },
+  { id: 'r3-5', label: 'B2B Products', icon: Layers, widthClass: 'w-[134px] sm:w-[164px]', markStyle: 'regular' },
+  { id: 'r3-6', label: 'Payments', icon: CreditCard, widthClass: 'w-[126px] sm:w-[150px]', markStyle: 'bold' },
 ];
 
 const ROW_4: NetworkTile[] = [
-  { id: 'r4-1', label: 'Digital Commerce', icon: ShoppingBag, widthClass: 'w-[152px] sm:w-[196px]', markStyle: 'regular' },
-  { id: 'r4-2', label: 'Engineering', icon: Code2, widthClass: 'w-[136px] sm:w-[174px]', markStyle: 'bold' },
-  { id: 'r4-3', label: 'Venture Studios', icon: Rocket, widthClass: 'w-[148px] sm:w-[188px]', markStyle: 'tracked' },
-  { id: 'r4-4', label: 'Gulf Hubs', icon: Globe, widthClass: 'w-[132px] sm:w-[166px]', markStyle: 'bold' },
-  { id: 'r4-5', label: 'India Hubs', icon: Building2, widthClass: 'w-[134px] sm:w-[168px]', markStyle: 'regular' },
-  { id: 'r4-6', label: 'Consumer Apps', icon: Smartphone, widthClass: 'w-[146px] sm:w-[186px]', markStyle: 'bold' },
+  { id: 'r4-1', label: 'Digital Commerce', icon: ShoppingBag, widthClass: 'w-[146px] sm:w-[182px]', markStyle: 'regular' },
+  { id: 'r4-2', label: 'Engineering', icon: Code2, widthClass: 'w-[130px] sm:w-[160px]', markStyle: 'bold' },
+  { id: 'r4-3', label: 'Venture Studios', icon: Rocket, widthClass: 'w-[142px] sm:w-[174px]', markStyle: 'tracked' },
+  { id: 'r4-4', label: 'Gulf Hubs', icon: Globe, widthClass: 'w-[126px] sm:w-[152px]', markStyle: 'bold' },
+  { id: 'r4-5', label: 'India Hubs', icon: Building2, widthClass: 'w-[128px] sm:w-[154px]', markStyle: 'regular' },
+  { id: 'r4-6', label: 'Consumer Apps', icon: Smartphone, widthClass: 'w-[140px] sm:w-[172px]', markStyle: 'bold' },
+];
+
+const ROW_5: NetworkTile[] = [
+  { id: 'r5-1', label: 'Design Ops', icon: LayoutGrid, widthClass: 'w-[128px] sm:w-[156px]', markStyle: 'bold' },
+  { id: 'r5-2', label: 'Enterprise SaaS', icon: Cloud, widthClass: 'w-[144px] sm:w-[178px]', markStyle: 'regular' },
+  { id: 'r5-3', label: 'AI Products', icon: Cpu, widthClass: 'w-[130px] sm:w-[158px]', markStyle: 'tracked' },
+  { id: 'r5-4', label: 'Brand Studios', icon: Sparkles, widthClass: 'w-[136px] sm:w-[168px]', markStyle: 'bold' },
+  { id: 'r5-5', label: 'Marketplaces', icon: Package, widthClass: 'w-[134px] sm:w-[164px]', markStyle: 'regular' },
+  { id: 'r5-6', label: 'Product Labs', icon: Compass, widthClass: 'w-[132px] sm:w-[162px]', markStyle: 'bold' },
 ];
 
 function LogoTile({ tile }: { tile: NetworkTile }) {
@@ -70,15 +85,15 @@ function LogoTile({ tile }: { tile: NetworkTile }) {
     tile.markStyle === 'bold'
       ? 'font-semibold tracking-[-0.02em]'
       : tile.markStyle === 'tracked'
-        ? 'font-medium uppercase tracking-[0.08em] text-[10px] sm:text-[11px]'
+        ? 'font-medium uppercase tracking-[0.07em] text-[9.5px] sm:text-[10.5px]'
         : 'font-medium tracking-[-0.01em]';
 
   return (
     <div
-      className={`flex h-[60px] shrink-0 items-center justify-center gap-2 rounded-2xl bg-white px-4 text-[#141414] shadow-[0_12px_28px_-14px_rgba(0,0,0,0.8)] sm:h-[74px] sm:gap-2.5 sm:rounded-[18px] sm:px-5 ${tile.widthClass}`}
+      className={`flex h-[68px] shrink-0 items-center justify-center gap-2 rounded-[14px] border border-[#E2E9D9] bg-white px-3.5 text-[#1B1E1C] shadow-[0_2px_10px_-4px_rgba(24,32,22,0.08)] sm:h-[88px] sm:gap-2.5 sm:rounded-[16px] sm:px-4 ${tile.widthClass}`}
     >
-      <Icon className="h-4 w-4 shrink-0 text-[#141414] sm:h-[18px] sm:w-[18px]" strokeWidth={1.75} />
-      <span className={`truncate text-[11.5px] sm:text-[13px] ${textClass}`}>
+      <Icon className="h-4 w-4 shrink-0 text-[#262B27] sm:h-[18px] sm:w-[18px]" strokeWidth={1.7} />
+      <span className={`truncate text-[11px] sm:text-[12.5px] ${textClass}`}>
         {tile.label}
       </span>
     </div>
@@ -94,7 +109,7 @@ function MarqueeRow({ tiles, animationClass }: MarqueeRowProps) {
   const half = [...tiles, ...tiles];
   return (
     <div className="flex w-full overflow-hidden">
-      <div className={`flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4 ${animationClass}`}>
+      <div className={`flex shrink-0 items-center gap-2.5 pr-2.5 sm:gap-3.5 sm:pr-3.5 ${animationClass}`}>
         {[...half, ...half].map((tile, idx) => (
           <LogoTile key={`${tile.id}-${idx}`} tile={tile} />
         ))}
@@ -103,70 +118,152 @@ function MarqueeRow({ tiles, animationClass }: MarqueeRowProps) {
   );
 }
 
-export function CompanyNetworkSection() {
+export function CompanyNetworkSection({
+  onOpenExplore,
+  onOpenHire,
+}: CompanyNetworkSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [candidateCount, setCandidateCount] = useState(6000);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setIsVisible(true);
+      setCandidateCount(6000);
+      return;
+    }
+
+    let frameId = 0;
+    let hasAnimated = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry?.isIntersecting || hasAnimated) return;
+        hasAnimated = true;
+        setIsVisible(true);
+
+        const durationMs = 1350;
+        const target = 6000;
+        const startTime = performance.now();
+
+        const step = (now: number) => {
+          const progress = Math.min((now - startTime) / durationMs, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setCandidateCount(Math.round(eased * target));
+          if (progress < 1) {
+            frameId = requestAnimationFrame(step);
+          }
+        };
+
+        setCandidateCount(0);
+        frameId = requestAnimationFrame(step);
+        observer.disconnect();
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(node);
+
+    return () => {
+      observer.disconnect();
+      if (frameId) cancelAnimationFrame(frameId);
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="network"
       aria-label="Company Network and Talent Reach"
-      className="relative overflow-hidden border-t border-[#202020] bg-[#080808] py-20 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-[#EFF5E8] py-4 sm:py-5"
     >
-      {/* Background 4-Row Animated White Tile Wall */}
+      {/* Full-Bleed 5-Row Animated White Tile Wall on Pastel Sage-Mint Canvas */}
       <div
         aria-hidden="true"
-        className="uxd-logo-wall uxd-logo-wall-mask relative flex w-full flex-col gap-3 sm:gap-4"
+        className="uxd-logo-wall relative flex w-full flex-col gap-2.5 sm:gap-3.5"
       >
         <MarqueeRow tiles={ROW_1} animationClass="uxd-logo-row-1" />
         <MarqueeRow tiles={ROW_2} animationClass="uxd-logo-row-2" />
         <MarqueeRow tiles={ROW_3} animationClass="uxd-logo-row-3" />
         <MarqueeRow tiles={ROW_4} animationClass="uxd-logo-row-4" />
+        <MarqueeRow tiles={ROW_5} animationClass="uxd-logo-row-5" />
 
-        {/* Radial Center Scrim Keeping Centre Area Clear & High-Contrast */}
+        {/* Center Pale Sage-Mint Fade Scrim (Matches Shiprocket Reference) */}
         <div
           className="pointer-events-none absolute inset-0 z-10"
           style={{
             background:
-              'radial-gradient(ellipse 46% 78% at 50% 50%, rgba(8, 8, 8, 0.98) 0%, rgba(8, 8, 8, 0.93) 44%, rgba(8, 8, 8, 0.56) 72%, rgba(8, 8, 8, 0.16) 100%)',
+              'linear-gradient(90deg, rgba(239, 245, 232, 0) 0%, rgba(239, 245, 232, 0.14) 18%, rgba(239, 245, 232, 0.94) 30%, rgba(239, 245, 232, 0.99) 50%, rgba(239, 245, 232, 0.94) 70%, rgba(239, 245, 232, 0.14) 82%, rgba(239, 245, 232, 0) 100%)',
           }}
         />
 
-        {/* Subtle Top/Bottom Softening */}
+        {/* Extra Soft Center Vignette on Narrow Mobile Screens */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16"
+          className="pointer-events-none absolute inset-0 z-10 sm:hidden"
           style={{
-            background: 'linear-gradient(to bottom, #080808 0%, rgba(8,8,8,0) 100%)',
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16"
-          style={{
-            background: 'linear-gradient(to top, #080808 0%, rgba(8,8,8,0) 100%)',
+            background:
+              'radial-gradient(ellipse 84% 72% at 50% 50%, rgba(239, 245, 232, 0.98) 0%, rgba(239, 245, 232, 0.9) 55%, rgba(239, 245, 232, 0.35) 100%)',
           }}
         />
 
         {/* Prominent Centered Content Overlay */}
         <div className="pointer-events-auto absolute inset-0 z-20 flex items-center justify-center px-5">
-          <div className="mx-auto max-w-[680px] rounded-[28px] px-4 py-6 text-center sm:px-8 sm:py-8">
-            <h2 className="text-[30px] font-medium leading-[1.08] tracking-[-0.032em] text-white sm:text-[44px] lg:text-[56px]">
-              <span className="block tabular-nums">6,000+ Design Candidates.</span>
+          <div className="mx-auto max-w-[620px] text-center">
+            <h2 className="text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-[#1A1D1B] sm:text-[42px] lg:text-[52px]">
+              <span className="block">
+                <span
+                  aria-label="6,000+ Design Candidates."
+                  className={`uxd-gradient-stat inline-block pb-[0.04em] font-bold tracking-[-0.035em] tabular-nums transition-all duration-700 ease-out ${
+                    isVisible ? 'translate-y-0 opacity-100' : 'translate-y-2.5 opacity-0'
+                  }`}
+                >
+                  <span aria-hidden="true">
+                    {candidateCount.toLocaleString('en-US')}+ Design Candidates.
+                  </span>
+                </span>
+              </span>
               <span className="mt-1 block tabular-nums">100+ Companies.</span>
-              <span className="mt-1.5 block font-serif text-[1.16em] font-normal italic leading-[0.98] tracking-[-0.01em] text-[#E5E5E5]">
+              <span className="mt-1.5 block font-serif text-[1.15em] font-normal italic leading-[0.98] tracking-[-0.01em] text-[#5B625D]">
                 One Design Network.
               </span>
             </h2>
 
-            <p className="mx-auto mt-4 max-w-[490px] text-[14px] leading-[1.6] text-[#B8B8B8] sm:mt-5 sm:text-[16px]">
+            <p className="mx-auto mt-4 max-w-[460px] text-[13.5px] leading-[1.6] text-[#555C57] sm:mt-5 sm:text-[15.5px]">
               Connecting talented design professionals with hiring companies across India
               and the Gulf countries.
             </p>
+
+            {/* Clean Hairline Outline Pill Buttons Matching Reference */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7">
+              <button
+                type="button"
+                onClick={onOpenExplore}
+                className="inline-flex h-[42px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#1A1D1B] bg-transparent px-6 text-[13px] font-medium text-[#1A1D1B] transition-colors duration-150 hover:bg-[#1A1D1B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1D1B]"
+              >
+                Explore Talent
+              </button>
+              <button
+                type="button"
+                onClick={onOpenHire}
+                className="inline-flex h-[42px] cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[#1A1D1B] bg-transparent px-6 text-[13px] font-medium text-[#1A1D1B] transition-colors duration-150 hover:bg-[#1A1D1B] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1D1B]"
+              >
+                Hire a Designer
+              </button>
+            </div>
+
+            <p className="mt-4 text-[11px] text-[#6B726D]">
+              Industry sectors represented · Replace tiles with approved partner logos
+            </p>
           </div>
         </div>
-      </div>
-
-      {/* Subtle Honest Caption */}
-      <div className="mx-auto mt-6 max-w-[1360px] px-5 text-center sm:px-6 lg:px-8">
-        <p className="text-[11.5px] text-[#858585]">
-          Industry sectors represented across India &amp; the Gulf · Tiles configured for approved partner logos
-        </p>
       </div>
     </section>
   );

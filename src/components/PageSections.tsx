@@ -117,7 +117,10 @@ export function PageSections({ onOpenHire, onOpenExplore }: PageSectionsProps) {
       </section>
 
       {/* 3rd Section: Company Network & Talent Reach */}
-      <CompanyNetworkSection />
+      <CompanyNetworkSection
+        onOpenExplore={() => onOpenExplore('talent')}
+        onOpenHire={() => onOpenHire()}
+      />
 
       {/* Design Categories */}
       <section
