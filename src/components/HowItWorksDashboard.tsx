@@ -17,10 +17,7 @@ import {
   Upload,
   UserCheck,
 } from 'lucide-react';
-
-interface HowItWorksDashboardProps {
-  onSubmitResume: () => void;
-}
+import { RESUME_SUBMIT_URL } from '../data/siteData';
 
 const ALEX_PORTRAIT_URL =
   '/src/assets/images/alex_morgan_product_designer_1798465202447.jpg';
@@ -146,7 +143,7 @@ const OPPORTUNITIES = [
   },
 ];
 
-export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps) {
+export function HowItWorksDashboard() {
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [prefersReduced, setPrefersReduced] = useState(false);
@@ -1152,17 +1149,18 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
             profile and explore relevant opportunities.
           </p>
           <div className="mt-7">
-            <button
-              type="button"
-              onClick={onSubmitResume}
-              className="uxd-btn-primary group inline-flex h-[50px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 text-[14.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+            <a
+              href={RESUME_SUBMIT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="uxd-btn-primary group inline-flex h-[50px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 text-[14.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
             >
               <span>Submit Your Resume</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
                 strokeWidth={2}
               />
-            </button>
+            </a>
           </div>
         </div>
       </div>

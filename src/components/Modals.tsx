@@ -1,7 +1,8 @@
 import { type FormEvent, useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, X } from 'lucide-react';
 import {
   HERO_CANDIDATES,
+  RESUME_SUBMIT_URL,
   SAMPLE_OPPORTUNITIES,
   type DesignCategoryId,
   type HeroCandidate,
@@ -376,18 +377,11 @@ export function ExploreModal({
 }: ExploreModalProps) {
   const [tab, setTab] = useState<'talent' | 'opportunities' | 'submit'>(initialTab);
   const [category, setCategory] = useState<DesignCategoryId>(initialCategory);
-  const [designerName, setDesignerName] = useState('');
-  const [designerEmail, setDesignerEmail] = useState('');
-  const [portfolioUrl, setPortfolioUrl] = useState('');
-  const [submitError, setSubmitError] = useState('');
-  const [portfolioSent, setPortfolioSent] = useState(false);
 
   useEffect(() => {
     if (open) {
       setTab(initialTab);
       setCategory(initialCategory);
-      setPortfolioSent(false);
-      setSubmitError('');
     }
   }, [open, initialTab, initialCategory]);
 
@@ -415,21 +409,6 @@ export function ExploreModal({
     category === 'all'
       ? SAMPLE_OPPORTUNITIES
       : SAMPLE_OPPORTUNITIES.filter((r) => r.category === category);
-
-  const handlePortfolioSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!designerName.trim() || !portfolioUrl.trim()) {
-      setSubmitError('Please share your name and portfolio link.');
-      return;
-    }
-    if (!emailPattern.test(designerEmail.trim())) {
-      setSubmitError('Please provide a valid email address.');
-      return;
-    }
-    setSubmitError('');
-    setPortfolioSent(true);
-  };
 
   return (
     <div
@@ -590,68 +569,26 @@ export function ExploreModal({
           )}
 
           {tab === 'submit' && (
-            <div className="mx-auto max-w-[480px] py-2">
-              {!portfolioSent ? (
-                <form onSubmit={handlePortfolioSubmit} className="space-y-4" noValidate>
-                  <label className="block">
-                    <span className="mb-1.5 block text-[12px] font-medium text-[#E5E5E5]">
-                      Full Name
-                    </span>
-                    <input
-                      type="text"
-                      value={designerName}
-                      onChange={(e) => setDesignerName(e.target.value)}
-                      placeholder="Your full name"
-                      className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-[14px] text-white placeholder:text-[#666666] focus:border-white focus:outline-none"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-[12px] font-medium text-[#E5E5E5]">
-                      Email Address
-                    </span>
-                    <input
-                      type="email"
-                      value={designerEmail}
-                      onChange={(e) => setDesignerEmail(e.target.value)}
-                      placeholder="you@domain.com"
-                      className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-[14px] text-white placeholder:text-[#666666] focus:border-white focus:outline-none"
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-1.5 block text-[12px] font-medium text-[#E5E5E5]">
-                      Portfolio URL
-                    </span>
-                    <input
-                      type="url"
-                      value={portfolioUrl}
-                      onChange={(e) => setPortfolioUrl(e.target.value)}
-                      placeholder="https://yourportfolio.com"
-                      className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-[14px] text-white placeholder:text-[#666666] focus:border-white focus:outline-none"
-                    />
-                  </label>
-                  {submitError && (
-                    <p role="alert" className="text-[12.5px] text-white">
-                      {submitError}
-                    </p>
-                  )}
-                  <button
-                    type="submit"
-                    className="uxd-btn-primary inline-flex h-[46px] w-full cursor-pointer items-center justify-center rounded-full text-[14px] font-semibold"
-                  >
-                    Submit Portfolio
-                  </button>
-                </form>
-              ) : (
-                <div className="py-6 text-center">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-white" strokeWidth={1.5} />
-                  <h3 className="mt-4 text-[20px] font-medium text-white">
-                    Portfolio submitted
-                  </h3>
-                  <p className="mt-2 text-[13.5px] text-[#B8B8B8]">
-                    Thank you, {designerName}. We captured your submission in this preview.
-                  </p>
-                </div>
-              )}
+            <div className="mx-auto max-w-[460px] py-6 text-center">
+              <h3 className="text-[22px] font-medium tracking-[-0.02em] text-white">
+                Submit Your Resume &amp; Portfolio
+              </h3>
+              <p className="mt-2.5 text-[14px] leading-[1.6] text-[#B8B8B8]">
+                Complete our short candidate submission form so our team can review your
+                work and reach out about relevant design opportunities.
+              </p>
+              <a
+                href={RESUME_SUBMIT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="uxd-btn-primary mt-6 inline-flex h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 text-[14px] font-semibold"
+              >
+                <span>Submit Your Resume</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+              </a>
+              <p className="mt-3 text-[11.5px] text-[#858585]">
+                Opens the official UXD Vault submission form in a new tab.
+              </p>
             </div>
           )}
         </div>

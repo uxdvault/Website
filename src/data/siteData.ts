@@ -64,6 +64,8 @@ export interface SampleOpportunity {
   compensationRange: string;
 }
 
+export const RESUME_SUBMIT_URL = 'https://forms.gle/NrugqyMoK3s7EbzbA';
+
 export const NAV_ITEMS: NavItem[] = [
   { label: 'For Companies', href: '#for-companies' },
   { label: 'For Designers', href: '#for-designers' },

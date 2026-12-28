@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   DESIGN_CATEGORIES,
   NAV_ITEMS,
+  RESUME_SUBMIT_URL,
   type DesignCategoryId,
   type HeroCandidate,
 } from '../data/siteData';
@@ -103,14 +104,15 @@ export function PageSections({
               designers with product teams that value clarity and execution.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={() => onOpenExplore('submit')}
-                className="uxd-btn-secondary inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-[13.5px] font-medium"
+              <a
+                href={RESUME_SUBMIT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="uxd-btn-secondary inline-flex items-center gap-2 whitespace-nowrap rounded-full px-6 py-2.5 text-[13.5px] font-medium"
               >
-                <span>Share Your Portfolio</span>
+                <span>Submit Your Resume</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => onOpenExplore('opportunities')}
@@ -224,7 +226,7 @@ export function PageSections({
       </section>
 
       {/* How It Works – Animated Candidate Dashboard */}
-      <HowItWorksDashboard onSubmitResume={() => onOpenExplore('submit')} />
+      <HowItWorksDashboard />
 
       {/* About & Conversion Band */}
       <section
