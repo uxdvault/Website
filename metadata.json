@@ -1,0 +1,6 @@
+{
+  "name": "UXD Vault",
+  "description": "Designer-focused recruitment agency connecting ambitious companies with skilled product design professionals through a curated, portfolio-first process.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
