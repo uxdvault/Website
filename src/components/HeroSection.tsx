@@ -196,18 +196,7 @@ export function HeroSection({
                 </div>
               </div>
 
-              {/* Subtle Vertical Scroll Indicator (far-right edge on desktop/tablet) */}
-              <button
-                type="button"
-                onClick={() => onOpenExplore('talent')}
-                aria-label="Browse more candidate profiles"
-                title="Browse more candidate profiles"
-                className="group hidden shrink-0 cursor-pointer flex-col items-center justify-center py-6 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/50 md:flex"
-              >
-                <div className="relative h-40 w-[2px] overflow-hidden rounded-full bg-[#242424]">
-                  <div className="absolute inset-x-0 top-0 h-14 rounded-full bg-white/85 transition-transform duration-300 group-hover:translate-y-8" />
-                </div>
-              </button>
+              {/* Subtle Vertical Scroll Indicator removed */}
             </div>
 
             {/* Mobile: Horizontal Swipeable Carousel */}
@@ -246,7 +235,7 @@ export function HeroSection({
             </div>
 
             {/* Subtle Sample Profiles Note */}
-            <p className="mt-3.5 text-left text-[11.5px] text-[#858585] md:pr-8 md:text-right">
+            <p className="mt-3.5 text-left text-[11.5px] text-[#858585] md:text-right">
               Sample candidate profiles shown for visual concept.
             </p>
           </div>
