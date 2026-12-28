@@ -268,19 +268,19 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
           {/* Realistic Dark Window Chrome Bar */}
           <div className="flex items-center justify-between gap-4 border-b border-white/[0.1] bg-white/[0.025] px-4 py-3 sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
-              <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+              <div className="hidden shrink-0 items-center gap-1.5 sm:flex" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-white/35" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-white/12" />
               </div>
-              <span className="h-3.5 w-px shrink-0 bg-white/[0.12]" aria-hidden="true" />
+              <span className="hidden h-3.5 w-px shrink-0 bg-white/[0.12] sm:block" aria-hidden="true" />
               <div className="flex min-w-0 items-center gap-2">
                 <span
                   aria-hidden="true"
                   className="h-2 w-2 shrink-0 rounded-full transition-colors duration-500"
                   style={{ backgroundColor: currentStage.dotColor }}
                 />
-                <span className="truncate text-[12px] font-medium tracking-[0.06em] text-[#D8D8D8]">
+                <span className="whitespace-nowrap text-[12px] font-medium tracking-[0.06em] text-[#D8D8D8]">
                   UXD VAULT · Workspace
                 </span>
               </div>
@@ -332,7 +332,7 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
 
                 <nav
                   aria-label="UXD Workspace stages"
-                  className="grid grid-cols-3 gap-2 lg:flex lg:flex-col lg:gap-2.5"
+                  className="uxd-carousel-scroll flex flex-nowrap gap-2 overflow-x-auto pb-0.5 lg:flex-col lg:gap-2.5 lg:overflow-visible lg:pb-0"
                 >
                   {STAGES.map((stage) => {
                     const isActive = activeStage === stage.id;
@@ -343,7 +343,7 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
                         key={stage.id}
                         type="button"
                         onClick={() => jumpToStage(stage.id)}
-                        className={`group flex cursor-pointer items-center gap-2 rounded-[16px] border p-2.5 text-left transition-all duration-200 sm:gap-2.5 sm:p-3 lg:rounded-[18px] lg:p-3.5 ${
+                        className={`group flex shrink-0 cursor-pointer items-center gap-2.5 rounded-[16px] border px-3.5 py-2.5 text-left transition-all duration-200 sm:p-3 lg:w-full lg:rounded-[18px] lg:p-3.5 ${
                           isActive
                             ? 'border-white/45 bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
                             : isCompleted
@@ -389,7 +389,7 @@ export function HowItWorksDashboard({ onSubmitResume }: HowItWorksDashboardProps
                             />
                           </div>
                           <p
-                            className={`truncate text-[11px] font-medium leading-tight sm:text-[12.5px] lg:text-[13px] ${
+                            className={`whitespace-nowrap text-[12px] font-medium leading-tight sm:text-[12.5px] lg:text-[13px] ${
                               isActive || isCompleted ? 'text-white' : 'text-[#8E8E8E]'
                             }`}
                           >

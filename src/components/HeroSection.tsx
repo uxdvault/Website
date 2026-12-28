@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Layers, Zap } from 'lucide-react';
 import { HERO_CANDIDATES } from '../data/siteData';
 import { CandidateCard } from './CandidateCard';
@@ -15,6 +15,8 @@ export function HeroSection({
 }: HeroSectionProps) {
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const isPausedRef = useRef(false);
+  const resumeTimerRef = useRef<number | null>(null);
 
   const handleCarouselScroll = () => {
     const el = carouselRef.current;
@@ -29,13 +31,44 @@ export function HeroSection({
   const scrollToSlide = (index: number) => {
     const el = carouselRef.current;
     if (!el || !el.children[index]) return;
-    (el.children[index] as HTMLElement).scrollIntoView({
+    const target = el.children[index] as HTMLElement;
+    el.scrollTo({
+      left: Math.max(0, target.offsetLeft - 20),
       behavior: 'smooth',
-      inline: 'start',
-      block: 'nearest',
     });
     setActiveSlide(index);
   };
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.matches) return;
+
+    const id = window.setInterval(() => {
+      if (isPausedRef.current) return;
+      const el = carouselRef.current;
+      // Only auto-advance when mobile carousel is visible
+      if (!el || el.offsetParent === null) return;
+
+      setActiveSlide((prev) => {
+        const next = (prev + 1) % HERO_CANDIDATES.length;
+        const target = el.children[next] as HTMLElement | undefined;
+        if (target) {
+          el.scrollTo({
+            left: Math.max(0, target.offsetLeft - 20),
+            behavior: 'smooth',
+          });
+        }
+        return next;
+      });
+    }, 3200);
+
+    return () => {
+      window.clearInterval(id);
+      if (resumeTimerRef.current !== null) {
+        window.clearTimeout(resumeTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <section
@@ -95,8 +128,8 @@ export function HeroSection({
           {/* Left Section — 50% Width */}
           <div className="flex flex-col items-start">
             {/* A. Eyebrow Label Pill */}
-            <div className="inline-flex items-center rounded-full border border-[#303030] bg-[#101010]/80 px-4 py-1.5 backdrop-blur-sm">
-              <span className="text-[11.5px] font-normal uppercase tracking-[0.14em] text-white sm:text-[12.5px]">
+            <div className="inline-flex max-w-full items-center rounded-full border border-[#303030] bg-[#101010]/80 px-3 py-1.5 backdrop-blur-sm sm:px-4">
+              <span className="whitespace-nowrap text-[9.5px] font-normal uppercase tracking-[0.08em] text-white sm:text-[12.5px] sm:tracking-[0.14em]">
                 Designer-Focused Recruitment Agency
               </span>
             </div>
@@ -199,17 +232,38 @@ export function HeroSection({
               {/* Subtle Vertical Scroll Indicator removed */}
             </div>
 
-            {/* Mobile: Horizontal Swipeable Carousel */}
+            {/* Mobile: Auto-Scrolling & Horizontal Swipeable Carousel */}
             <div className="md:hidden">
               <div
                 ref={carouselRef}
                 onScroll={handleCarouselScroll}
-                className="uxd-carousel-scroll -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3"
+                onTouchStart={() => {
+                  isPausedRef.current = true;
+                  if (resumeTimerRef.current !== null) {
+                    window.clearTimeout(resumeTimerRef.current);
+                    resumeTimerRef.current = null;
+                  }
+                }}
+                onTouchEnd={() => {
+                  if (resumeTimerRef.current !== null) {
+                    window.clearTimeout(resumeTimerRef.current);
+                  }
+                  resumeTimerRef.current = window.setTimeout(() => {
+                    isPausedRef.current = false;
+                  }, 1800);
+                }}
+                onMouseEnter={() => {
+                  isPausedRef.current = true;
+                }}
+                onMouseLeave={() => {
+                  isPausedRef.current = false;
+                }}
+                className="uxd-carousel-scroll relative -mx-5 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-5 pb-3"
               >
                 {HERO_CANDIDATES.map((candidate) => (
                   <div
                     key={candidate.id}
-                    className="w-[84vw] max-w-[340px] shrink-0 snap-start"
+                    className="w-[82vw] max-w-[332px] shrink-0 snap-center sm:snap-start"
                   >
                     <CandidateCard candidate={candidate} />
                   </div>

@@ -154,7 +154,7 @@ export function PageSections({
             </div>
 
             {/* Interactive Monochrome Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[#303030] bg-[#101010] p-1">
+            <div className="uxd-carousel-scroll flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[#303030] bg-[#101010] p-1 md:w-fit">
               {[
                 { id: 'all' as const, label: 'All' },
                 { id: 'product-design' as const, label: 'Product' },
@@ -168,7 +168,7 @@ export function PageSections({
                     key={tab.id}
                     type="button"
                     onClick={() => setSelectedCategory(tab.id)}
-                    className={`cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-colors sm:px-3.5 sm:text-[12px] ${
                       active
                         ? 'bg-white text-[#080808]'
                         : 'text-[#B8B8B8] hover:text-white'
