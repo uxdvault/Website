@@ -118,42 +118,6 @@ const INDIAN_CANDIDATES: RecruitmentCandidate[] = [
     ],
     gradient: 'peach',
   },
-  {
-    id: 'arjun-malhotra',
-    name: 'Arjun Malhotra',
-    initials: 'AM',
-    role: 'Product Designer',
-    experience: '4 Years',
-    location: 'Gurugram, India',
-    resumeFile: 'Arjun_Malhotra_CV.pdf',
-    portfolioStatus: 'Available',
-    skills: [
-      'SaaS Workflows',
-      'Design Systems',
-      'Product Discovery',
-      'Figma',
-      'Prototyping',
-    ],
-    gradient: 'sky',
-  },
-  {
-    id: 'sneha-kapoor',
-    name: 'Sneha Kapoor',
-    initials: 'SK',
-    role: 'UI/UX Designer',
-    experience: '2 Years',
-    location: 'Hyderabad, India',
-    resumeFile: 'Sneha_Kapoor_CV.pdf',
-    portfolioStatus: 'Available',
-    skills: [
-      'Wireframing',
-      'UI Systems',
-      'User Research',
-      'Responsive UI',
-      'Accessibility',
-    ],
-    gradient: 'pink',
-  },
 ];
 
 const RESUME_CHECKS = [
@@ -251,7 +215,7 @@ export function CandidateSelectionWorkspace() {
     subtitle: 'Aarav_Sharma_CV.pdf moved to UXD Audit Workspace',
   });
   const [demoCounts, setDemoCounts] = useState({
-    total: 6,
+    total: INDIAN_CANDIDATES.length,
     audited: 0,
     shortlisted: 0,
     referrals: 0,
@@ -328,7 +292,12 @@ export function CandidateSelectionWorkspace() {
     setDemoDropZone(null);
     setDemoAaravHovered(false);
     setDemoAaravMoving(false);
-    setDemoCounts({ total: 6, audited: 0, shortlisted: 0, referrals: 0 });
+    setDemoCounts({
+      total: INDIAN_CANDIDATES.length,
+      audited: 0,
+      shortlisted: 0,
+      referrals: 0,
+    });
     lastRef.current = {
       stage: 'new',
       rLit: 0,
@@ -558,7 +527,12 @@ export function CandidateSelectionWorkspace() {
       last.audited = audited;
       last.shortlisted = shortlisted;
       last.referrals = referrals;
-      setDemoCounts({ total: 6, audited, shortlisted, referrals });
+      setDemoCounts({
+        total: INDIAN_CANDIDATES.length,
+        audited,
+        shortlisted,
+        referrals,
+      });
     }
   }, []);
 
@@ -920,8 +894,8 @@ export function CandidateSelectionWorkspace() {
                 <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[10.5px] font-medium tabular-nums text-[#F6F8F1]">
                   {demoRunning
                     ? demoStage === 'new'
-                      ? 6
-                      : 5
+                      ? INDIAN_CANDIDATES.length
+                      : INDIAN_CANDIDATES.length - 1
                     : newAppsList.length}
                 </span>
               </div>
