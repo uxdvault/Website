@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Layers, Zap } from 'lucide-react';
 import { HERO_CANDIDATES } from '../data/siteData';
 import { CandidateCard } from './CandidateCard';
@@ -13,62 +12,6 @@ export function HeroSection({
   onOpenHire,
   onOpenExplore,
 }: HeroSectionProps) {
-  const carouselRef = useRef<HTMLDivElement | null>(null);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const isPausedRef = useRef(false);
-  const resumeTimerRef = useRef<number | null>(null);
-
-  const handleCarouselScroll = () => {
-    const el = carouselRef.current;
-    if (!el) return;
-    const cardWidth = el.firstElementChild
-      ? (el.firstElementChild as HTMLElement).offsetWidth + 16
-      : 300;
-    const nextIndex = Math.round(el.scrollLeft / cardWidth);
-    setActiveSlide(Math.max(0, Math.min(HERO_CANDIDATES.length - 1, nextIndex)));
-  };
-
-  const scrollToSlide = (index: number) => {
-    const el = carouselRef.current;
-    if (!el || !el.children[index]) return;
-    const target = el.children[index] as HTMLElement;
-    el.scrollTo({
-      left: Math.max(0, target.offsetLeft - 20),
-      behavior: 'smooth',
-    });
-    setActiveSlide(index);
-  };
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) return;
-
-    const id = window.setInterval(() => {
-      if (isPausedRef.current) return;
-      const el = carouselRef.current;
-      // Only auto-advance when mobile carousel is visible
-      if (!el || el.offsetParent === null) return;
-
-      setActiveSlide((prev) => {
-        const next = (prev + 1) % HERO_CANDIDATES.length;
-        const target = el.children[next] as HTMLElement | undefined;
-        if (target) {
-          el.scrollTo({
-            left: Math.max(0, target.offsetLeft - 20),
-            behavior: 'smooth',
-          });
-        }
-        return next;
-      });
-    }, 3200);
-
-    return () => {
-      window.clearInterval(id);
-      if (resumeTimerRef.current !== null) {
-        window.clearTimeout(resumeTimerRef.current);
-      }
-    };
-  }, []);
 
   return (
     <section
@@ -232,58 +175,16 @@ export function HeroSection({
               {/* Subtle Vertical Scroll Indicator removed */}
             </div>
 
-            {/* Mobile: Auto-Scrolling & Horizontal Swipeable Carousel */}
-            <div className="md:hidden">
-              <div
-                ref={carouselRef}
-                onScroll={handleCarouselScroll}
-                onTouchStart={() => {
-                  isPausedRef.current = true;
-                  if (resumeTimerRef.current !== null) {
-                    window.clearTimeout(resumeTimerRef.current);
-                    resumeTimerRef.current = null;
-                  }
-                }}
-                onTouchEnd={() => {
-                  if (resumeTimerRef.current !== null) {
-                    window.clearTimeout(resumeTimerRef.current);
-                  }
-                  resumeTimerRef.current = window.setTimeout(() => {
-                    isPausedRef.current = false;
-                  }, 1800);
-                }}
-                onMouseEnter={() => {
-                  isPausedRef.current = true;
-                }}
-                onMouseLeave={() => {
-                  isPausedRef.current = false;
-                }}
-                className="uxd-carousel-scroll relative -mx-5 flex touch-pan-x snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-5 pb-3"
-              >
-                {HERO_CANDIDATES.map((candidate) => (
+            {/* Mobile: Smooth Infinite Horizontal Marquee (Matches Desktop Flow) */}
+            <div className="uxd-mobile-marquee-mask -mx-5 overflow-hidden pb-2 md:hidden">
+              <div className="uxd-mobile-marquee-track flex w-max">
+                {[...HERO_CANDIDATES, ...HERO_CANDIDATES].map((candidate, idx) => (
                   <div
-                    key={candidate.id}
-                    className="w-[82vw] max-w-[332px] shrink-0 snap-center sm:snap-start"
+                    key={`mobile-marquee-${candidate.id}-${idx}`}
+                    className="w-[78vw] max-w-[300px] shrink-0 pr-4"
                   >
                     <CandidateCard candidate={candidate} />
                   </div>
-                ))}
-              </div>
-
-              {/* Monochrome Carousel Pagination */}
-              <div className="mt-3 flex items-center justify-center gap-2">
-                {HERO_CANDIDATES.map((candidate, idx) => (
-                  <button
-                    key={candidate.id}
-                    type="button"
-                    aria-label={`Show ${candidate.name}`}
-                    onClick={() => scrollToSlide(idx)}
-                    className={`h-1.5 cursor-pointer rounded-full transition-all duration-200 ${
-                      activeSlide === idx
-                        ? 'w-6 bg-white'
-                        : 'w-1.5 bg-[#404040] hover:bg-[#858585]'
-                    }`}
-                  />
                 ))}
               </div>
             </div>

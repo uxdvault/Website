@@ -8,6 +8,7 @@ import {
   type HeroCandidate,
 } from '../data/siteData';
 import { CompanyNetworkSection } from './CompanyNetworkSection';
+import { CandidateSelectionWorkspace } from './CandidateSelectionWorkspace';
 import { FeaturedDesignersSection } from './FeaturedDesignersSection';
 import { HowItWorksDashboard } from './HowItWorksDashboard';
 
@@ -133,6 +134,9 @@ export function PageSections({
 
       {/* Featured Designers – Expanding Editorial Story Showcase */}
       <FeaturedDesignersSection onSelectDesigner={onSelectDesigner} />
+
+      {/* Candidate Selection Process – Drag & Drop Glass Workspace */}
+      <CandidateSelectionWorkspace />
 
       {/* Design Categories */}
       <section
