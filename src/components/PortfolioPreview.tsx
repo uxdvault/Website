@@ -2,11 +2,12 @@ import type { PortfolioPreviewType } from '../data/siteData';
 
 interface PortfolioPreviewProps {
   type: PortfolioPreviewType;
-  size?: 'compact' | 'large';
+  size?: 'micro' | 'compact' | 'large';
 }
 
 export function PortfolioPreview({ type, size = 'compact' }: PortfolioPreviewProps) {
-  const heightClass = size === 'large' ? 'h-[192px]' : 'h-[98px]';
+  const heightClass =
+    size === 'large' ? 'h-[192px]' : size === 'micro' ? 'h-[72px]' : 'h-[98px]';
 
   if (type === 'saas-dashboard') {
     return (
@@ -211,12 +212,16 @@ export function PortfolioPreview({ type, size = 'compact' }: PortfolioPreviewPro
         <div className="flex items-baseline gap-1.5">
           <span
             className={`font-serif italic leading-none text-white ${
-              size === 'large' ? 'text-[56px]' : 'text-[34px]'
+              size === 'large'
+                ? 'text-[56px]'
+                : size === 'micro'
+                  ? 'text-[22px]'
+                  : 'text-[34px]'
             }`}
           >
             Aa
           </span>
-          <span className="text-[8px] font-medium tracking-[0.12em] text-[#B8B8B8]">
+          <span className={size === 'micro' ? 'hidden' : 'text-[8px] font-medium tracking-[0.12em] text-[#B8B8B8]'}>
             SERIF / SANS
           </span>
         </div>

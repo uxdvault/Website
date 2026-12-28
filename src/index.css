@@ -195,8 +195,15 @@
   will-change: transform;
 }
 
+.uxd-scroll-col-single {
+  animation: uxdScrollUp 34s linear infinite;
+  will-change: transform;
+}
+
+.uxd-marquee-col:hover .uxd-scroll-col-single,
 .uxd-marquee-col:hover .uxd-scroll-col-up,
 .uxd-marquee-col:hover .uxd-scroll-col-down,
+.uxd-marquee-col:focus-within .uxd-scroll-col-single,
 .uxd-marquee-col:focus-within .uxd-scroll-col-up,
 .uxd-marquee-col:focus-within .uxd-scroll-col-down {
   animation-play-state: paused;
@@ -224,6 +231,7 @@
     transform: none;
   }
 
+  .uxd-scroll-col-single,
   .uxd-scroll-col-up,
   .uxd-scroll-col-down {
     animation: none;
