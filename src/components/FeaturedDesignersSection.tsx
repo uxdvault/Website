@@ -300,20 +300,21 @@ export function FeaturedDesignersSection({
       <div className="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-8">
         {/* 1. Spacious Section Header + Circular Navigation Buttons */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-[660px]">
+          <div className="max-w-[700px]">
             <p className="text-[11.5px] font-medium uppercase tracking-[0.2em] text-[#B8B8B8]">
-              Featured Designers
+              AI-Native Designers
             </p>
             <h2 className="mt-3 text-balance text-[34px] font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-[46px] lg:text-[52px]">
-              Meet{' '}
+              Meet the Next Generation of{' '}
               <span className="font-serif text-[1.12em] font-normal italic leading-[0.95] text-[#E5E5E5]">
-                Exceptional
-              </span>{' '}
-              Designers.
+                AI-Native Designers
+              </span>
+              .
             </h2>
-            <p className="mt-3.5 max-w-[560px] text-[15px] leading-[1.62] text-[#B8B8B8] sm:text-[16px]">
-              Explore talented designers, discover their work and find the right creative
-              professional for your team.
+            <p className="mt-3.5 max-w-[600px] text-[15px] leading-[1.62] text-[#B8B8B8] sm:text-[16px]">
+              Discover designers who combine creative thinking, design expertise and
+              AI-powered workflows to build smarter products, create faster and solve
+              complex design challenges.
             </p>
           </div>
 
