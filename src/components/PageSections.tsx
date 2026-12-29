@@ -10,6 +10,7 @@ import {
 import { CompanyNetworkSection } from './CompanyNetworkSection';
 import { FeaturedDesignersSection } from './FeaturedDesignersSection';
 import { HowItWorksDashboard } from './HowItWorksDashboard';
+import { WhyUxdVault } from './WhyUxdVault';
 
 interface PageSectionsProps {
   onOpenHire: (preselectedRole?: string) => void;
@@ -227,6 +228,9 @@ export function PageSections({
 
       {/* How It Works – Animated Candidate Dashboard */}
       <HowItWorksDashboard />
+
+      {/* Why UXD Vault – Comparison Section */}
+      <WhyUxdVault onOpenHire={() => onOpenHire()} />
 
       {/* About & Conversion Band */}
       <section
