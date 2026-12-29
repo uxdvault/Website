@@ -391,9 +391,9 @@ export function DesignCategoriesSection() {
       aria-labelledby="design-categories-heading"
       className="relative scroll-mt-24 overflow-x-clip border-t border-white/[0.08] bg-[#060705] py-20 lg:py-28"
     >
-      {/* Left-Aligned Section Heading */}
+      {/* Center-Aligned Section Heading */}
       <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-10">
-        <div className="max-w-[740px]">
+        <div className="mx-auto max-w-[740px] text-center">
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#A3A3A3]">
             Design Talent Categories
           </p>
@@ -407,7 +407,7 @@ export function DesignCategoriesSection() {
             </span>
             .
           </h2>
-          <p className="mt-4 max-w-[630px] text-[15px] leading-[1.65] text-[#A3A3A3] sm:text-[16px]">
+          <p className="mx-auto mt-4 max-w-[630px] text-[15px] leading-[1.65] text-[#A3A3A3] sm:text-[16px]">
             From Product and UI/UX to Branding, Motion and Industrial Design, discover
             specialised creative professionals for your team across India and the Gulf
             countries.
