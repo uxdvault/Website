@@ -213,13 +213,13 @@ export function HowItWorksDashboard() {
           </p>
         </div>
 
-        {/* Compact Connected Horizontal Recruitment Workspace */}
-        <div className="mt-9 rounded-[24px] border border-white/[0.10] bg-white/[0.04] p-4 font-['Hanken_Grotesk',Poppins,sans-serif] backdrop-blur-2xl sm:p-5 lg:mt-10 lg:p-6">
-          {/* Thin Workspace Top Bar with Subtle Mascot Guide */}
-          <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
-              {/* Compact Official UXD Vault Mascot */}
-              <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-[11px] bg-black sm:h-11 sm:w-11">
+        {/* Connected Horizontal Recruitment Workspace */}
+        <div className="mt-9 rounded-[24px] border border-white/[0.10] bg-white/[0.04] p-5 font-['Hanken_Grotesk',Poppins,sans-serif] backdrop-blur-2xl sm:p-6 lg:mt-10 lg:p-8">
+          {/* Workspace Top Bar with Official Mascot Guide */}
+          <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3.5">
+              {/* Official UXD Vault Mascot */}
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[13px] bg-black sm:h-14 sm:w-14">
                 {MASCOT_BY_STAGE.map((item, idx) => {
                   const isCurrent = idx === activeStage;
                   return (
@@ -239,20 +239,20 @@ export function HowItWorksDashboard() {
               </div>
 
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-[12px]">
+                <div className="flex items-center gap-2 text-[13px]">
                   <span className="font-semibold text-white">UXD Vault</span>
                   <span className="h-3 w-px bg-white/15" aria-hidden="true" />
                   <span className="truncate text-[#A3A3A3]">Recruitment Workspace</span>
                 </div>
-                <p className="truncate text-[12px] text-[#C5D8BD]">{mascot.note}</p>
+                <p className="mt-0.5 truncate text-[12.5px] text-[#C5D8BD]">{mascot.note}</p>
               </div>
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
-              {/* Compact Progress Hairline */}
+              {/* Progress Hairline */}
               <div
                 aria-hidden="true"
-                className="hidden h-1 w-24 overflow-hidden rounded-full bg-white/[0.1] md:block"
+                className="hidden h-1 w-28 overflow-hidden rounded-full bg-white/[0.1] md:block"
               >
                 <div
                   className="h-full rounded-full bg-[#7E9A74] transition-[width] duration-100"
@@ -264,16 +264,16 @@ export function HowItWorksDashboard() {
                 <button
                   type="button"
                   onClick={() => setIsPlaying((prev) => !prev)}
-                  className="inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.05] px-3 text-[11.5px] font-medium text-white transition-colors hover:bg-white/[0.1]"
+                  className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.05] px-3.5 text-[12px] font-medium text-white transition-colors hover:bg-white/[0.1]"
                 >
                   {isPlaying ? (
                     <>
-                      <Pause className="h-3 w-3" strokeWidth={2} />
+                      <Pause className="h-3.5 w-3.5" strokeWidth={2} />
                       <span>Pause</span>
                     </>
                   ) : (
                     <>
-                      <Play className="h-3 w-3" strokeWidth={2} />
+                      <Play className="h-3.5 w-3.5" strokeWidth={2} />
                       <span>Play</span>
                     </>
                   )}
@@ -282,15 +282,15 @@ export function HowItWorksDashboard() {
             </div>
           </div>
 
-          {/* 4 CONNECTED COMPACT STAGES: Horizontal on Desktop, 2×2 on Tablet, Vertical Timeline on Mobile */}
-          <div className="relative mt-5">
+          {/* 4 CONNECTED STAGES: Horizontal on Desktop, 2×2 on Tablet, Vertical Timeline on Mobile */}
+          <div className="relative mt-6">
             {/* Mobile vertical connecting line */}
             <span
               aria-hidden="true"
               className="pointer-events-none absolute bottom-6 left-[15px] top-6 w-px bg-white/[0.1] md:hidden"
             />
 
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:min-h-[390px] lg:grid-cols-4 lg:gap-4">
               {/* ================ STAGE 01: HIRING NEEDS ================ */}
               <div className="relative flex items-stretch gap-3 md:block">
                 {/* Mobile timeline node */}
@@ -315,63 +315,71 @@ export function HowItWorksDashboard() {
                       jumpToStage(0);
                     }
                   }}
-                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-3.5 transition-all duration-300 ${
+                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-4 transition-all duration-300 sm:p-5 ${
                     activeStage === 0
                       ? 'border-white/25 bg-white/[0.06]'
                       : 'border-white/[0.08] bg-white/[0.025] hover:border-white/[0.16]'
                   }`}
                 >
-                  <div>
+                  <div className="flex flex-1 flex-col">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10.5px] font-medium tabular-nums text-[#A3A3A3]">
+                      <span className="text-[11px] font-medium tabular-nums text-[#A3A3A3]">
                         01 · Brief
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#9BB591]">
-                        <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#9BB591]">
+                        <Check className="h-3 w-3" strokeWidth={2.5} />
                         Received
                       </span>
                     </div>
-                    <h3 className="mt-1 text-[14px] font-medium leading-[1.3] text-white">
+                    <h3 className="mt-1.5 text-[15px] font-medium leading-[1.3] text-white">
                       Understand Your Hiring Needs.
                     </h3>
 
-                    {/* Compact Borderless Pastel Blue Brief Visual */}
+                    {/* Borderless Pastel Blue Brief Visual */}
                     <div
                       style={{ background: CARD_GRADIENTS.blue }}
-                      className="mt-3 rounded-[13px] p-3 text-[#111111]"
+                      className="mt-4 flex flex-1 flex-col justify-between rounded-[14px] p-4 text-[#111111]"
                     >
-                      <div className="flex items-center gap-2 border-b border-black/[0.08] pb-2">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] bg-white/75">
-                          <Building2 className="h-3.5 w-3.5" strokeWidth={1.8} />
+                      <div className="flex items-center gap-2.5 border-b border-black/[0.08] pb-3">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-white/75">
+                          <Building2 className="h-4 w-4" strokeWidth={1.8} />
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate text-[11.5px] font-semibold">
+                          <p className="truncate text-[12.5px] font-semibold">
                             Role Requirement
                           </p>
-                          <p className="truncate text-[9.5px] text-[#343E52]">
+                          <p className="truncate text-[10.5px] text-[#343E52]">
                             B2B SaaS Product Team
                           </p>
                         </div>
                       </div>
 
-                      <div className="mt-2.5 flex flex-wrap gap-1">
-                        <span className="rounded-full bg-[#111111] px-2 py-0.5 text-[9.5px] font-medium text-white">
+                      <div className="mt-3 space-y-2.5">
+                        <div className="flex items-center justify-between rounded-[9px] bg-white/60 px-2.5 py-2 text-[11px]">
+                          <span className="text-[#343E52]">Role</span>
+                          <span className="font-semibold text-[#111111]">Product Designer</span>
+                        </div>
+                        <div className="flex items-center justify-between rounded-[9px] bg-white/60 px-2.5 py-2 text-[11px]">
+                          <span className="text-[#343E52]">Experience</span>
+                          <span className="font-semibold text-[#111111]">3–5 Years</span>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 flex flex-wrap gap-1.5 pt-1">
+                        <span className="rounded-full bg-[#111111] px-2.5 py-1 text-[10px] font-medium text-white">
                           Product Designer
                         </span>
-                        <span className="rounded-full bg-white/75 px-2 py-0.5 text-[9.5px] font-medium text-[#111111]">
-                          3–5 Years
-                        </span>
-                        <span className="rounded-full bg-white/75 px-2 py-0.5 text-[9.5px] font-medium text-[#111111]">
+                        <span className="rounded-full bg-white/75 px-2.5 py-1 text-[10px] font-medium text-[#111111]">
                           UX Research
                         </span>
-                        <span className="rounded-full bg-white/75 px-2 py-0.5 text-[9.5px] font-medium text-[#111111]">
+                        <span className="rounded-full bg-white/75 px-2.5 py-1 text-[10px] font-medium text-[#111111]">
                           Design Systems
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <p className="mt-3 text-[10.5px] text-[#8F8F8F]">
+                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] text-[#8F8F8F]">
                     Requirements Received
                   </p>
                 </div>
@@ -379,7 +387,7 @@ export function HowItWorksDashboard() {
                 {/* Desktop Connector Arrow */}
                 <ArrowRight
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -right-2.5 top-1/2 z-10 hidden h-3.5 w-3.5 -translate-y-1/2 transition-colors lg:block ${
+                  className={`pointer-events-none absolute -right-3 top-1/2 z-10 hidden h-3.5 w-3.5 -translate-y-1/2 transition-colors lg:block ${
                     activeStage >= 1 ? 'text-[#7E9A74]' : 'text-white/25'
                   }`}
                   strokeWidth={2}
@@ -409,70 +417,80 @@ export function HowItWorksDashboard() {
                       jumpToStage(1);
                     }
                   }}
-                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-3.5 transition-all duration-300 ${
+                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-4 transition-all duration-300 sm:p-5 ${
                     activeStage === 1
                       ? 'border-white/25 bg-white/[0.06]'
                       : 'border-white/[0.08] bg-white/[0.025] hover:border-white/[0.16]'
                   }`}
                 >
-                  <div>
+                  <div className="flex flex-1 flex-col">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10.5px] font-medium tabular-nums text-[#A3A3A3]">
+                      <span className="text-[11px] font-medium tabular-nums text-[#A3A3A3]">
                         02 · Source
                       </span>
-                      <span className="text-[10px] font-medium text-[#A3A3A3]">
+                      <span className="text-[10.5px] font-medium text-[#A3A3A3]">
                         In Review
                       </span>
                     </div>
-                    <h3 className="mt-1 text-[14px] font-medium leading-[1.3] text-white">
+                    <h3 className="mt-1.5 text-[15px] font-medium leading-[1.3] text-white">
                       Source &amp; Review Design Talent.
                     </h3>
 
-                    {/* Compact Pastel Candidate Mini-Cards */}
-                    <div className="mt-3 flex flex-col gap-1.5">
+                    {/* Pastel Candidate Cards */}
+                    <div className="mt-4 flex flex-col gap-2.5">
                       {CANDIDATES.map((candidate, idx) => {
                         const lit = idx < sourceLitCount;
                         return (
                           <div
                             key={candidate.id}
                             style={{ background: CARD_GRADIENTS[candidate.gradient] }}
-                            className={`flex items-center justify-between gap-2 rounded-[11px] p-2 text-[#111111] transition-all duration-300 ${
+                            className={`rounded-[14px] p-3 text-[#111111] transition-all duration-300 ${
                               lit ? 'translate-x-0 opacity-100' : 'translate-x-1 opacity-35'
                             }`}
                           >
-                            <div className="flex min-w-0 items-center gap-2">
+                            <div className="flex items-center gap-3">
                               <img
                                 src={candidate.photoUrl}
                                 alt={candidate.name}
-                                className="h-7 w-7 shrink-0 rounded-[7px] object-cover object-top grayscale"
+                                referrerPolicy="no-referrer"
+                                className="h-10 w-10 shrink-0 rounded-[10px] object-cover object-[50%_18%] grayscale contrast-[1.06]"
                               />
-                              <div className="min-w-0">
-                                <p className="truncate text-[11px] font-semibold leading-tight">
-                                  {candidate.name}
-                                </p>
-                                <p className="truncate text-[9.5px] text-[#343830]">
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <p className="truncate text-[13px] font-semibold leading-tight tracking-[-0.015em] text-[#0D0D0D]">
+                                    {candidate.name}
+                                  </p>
+                                  <span
+                                    aria-label="Resume and portfolio attached"
+                                    className="flex shrink-0 items-center gap-1.5 text-[#232620]/65"
+                                  >
+                                    <FileText className="h-3 w-3" strokeWidth={1.8} />
+                                    <Globe className="h-3 w-3" strokeWidth={1.8} />
+                                  </span>
+                                </div>
+                                <p className="mt-0.5 text-[11px] leading-snug text-[#2F332B] tabular-nums">
                                   {candidate.role} · {candidate.experience}
                                 </p>
                               </div>
                             </div>
-                            <span className="flex shrink-0 items-center gap-1 text-[#2E312B]">
-                              <FileText className="h-2.5 w-2.5" strokeWidth={1.8} />
-                              <Globe className="h-2.5 w-2.5" strokeWidth={1.8} />
-                            </span>
+
+                            <p className="mt-2 truncate border-t border-black/[0.08] pt-2 text-[10.5px] font-medium text-[#1E211C]/80">
+                              {candidate.skills.slice(0, 2).join(' · ')}
+                            </p>
                           </div>
                         );
                       })}
                     </div>
                   </div>
 
-                  <p className="mt-3 text-[10.5px] text-[#8F8F8F]">
+                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] text-[#8F8F8F]">
                     Candidate Profiles Under Review
                   </p>
                 </div>
 
                 <ArrowRight
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -right-2.5 top-1/2 z-10 hidden h-3.5 w-3.5 -translate-y-1/2 transition-colors lg:block ${
+                  className={`pointer-events-none absolute -right-3 top-1/2 z-10 hidden h-3.5 w-3.5 -translate-y-1/2 transition-colors lg:block ${
                     activeStage >= 2 ? 'text-[#7E9A74]' : 'text-white/25'
                   }`}
                   strokeWidth={2}
@@ -502,60 +520,60 @@ export function HowItWorksDashboard() {
                       jumpToStage(2);
                     }
                   }}
-                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-3.5 transition-all duration-300 ${
+                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-4 transition-all duration-300 sm:p-5 ${
                     activeStage === 2
                       ? 'border-white/25 bg-white/[0.06]'
                       : 'border-white/[0.08] bg-white/[0.025] hover:border-white/[0.16]'
                   }`}
                 >
-                  <div>
+                  <div className="flex flex-1 flex-col">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10.5px] font-medium tabular-nums text-[#A3A3A3]">
+                      <span className="text-[11px] font-medium tabular-nums text-[#A3A3A3]">
                         03 · Audit
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 text-[10px] font-medium ${
+                        className={`inline-flex items-center gap-1 text-[10.5px] font-medium ${
                           checksLitCount === 6 ? 'text-[#9BB591]' : 'text-[#A3A3A3]'
                         }`}
                       >
-                        <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
+                        <Check className="h-3 w-3" strokeWidth={2.5} />
                         {checksLitCount === 6 ? 'Done' : 'Auditing'}
                       </span>
                     </div>
-                    <h3 className="mt-1 text-[14px] font-medium leading-[1.3] text-white">
+                    <h3 className="mt-1.5 text-[15px] font-medium leading-[1.3] text-white">
                       Evaluate Their Design Work.
                     </h3>
 
-                    {/* Compact Borderless Pastel Pink Portfolio Audit Visual */}
+                    {/* Borderless Pastel Pink Portfolio Audit Visual */}
                     <div
                       style={{ background: CARD_GRADIENTS.pink }}
-                      className="mt-3 rounded-[13px] p-3 text-[#111111]"
+                      className="mt-4 flex flex-1 flex-col justify-between rounded-[14px] p-4 text-[#111111]"
                     >
-                      <div className="grid grid-cols-2 gap-1.5 border-b border-black/[0.08] pb-2">
-                        <span className="inline-flex items-center gap-1 rounded-[7px] bg-white/75 px-2 py-1 text-[9.5px] font-semibold">
-                          <LayoutTemplate className="h-2.5 w-2.5" strokeWidth={1.8} />
+                      <div className="grid grid-cols-2 gap-2 border-b border-black/[0.08] pb-3">
+                        <span className="inline-flex items-center justify-center gap-1.5 rounded-[9px] bg-white/75 px-2.5 py-2 text-[10.5px] font-semibold">
+                          <LayoutTemplate className="h-3 w-3" strokeWidth={1.8} />
                           Case Studies
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-[7px] bg-white/75 px-2 py-1 text-[9.5px] font-semibold">
-                          <Layers className="h-2.5 w-2.5" strokeWidth={1.8} />
+                        <span className="inline-flex items-center justify-center gap-1.5 rounded-[9px] bg-white/75 px-2.5 py-2 text-[10.5px] font-semibold">
+                          <Layers className="h-3 w-3" strokeWidth={1.8} />
                           UI Systems
                         </span>
                       </div>
 
-                      <div className="mt-2 grid grid-cols-2 gap-1">
+                      <div className="mt-3 flex flex-1 flex-col justify-between gap-1.5">
                         {EVALUATION_CRITERIA.map((item, idx) => {
                           const checked = idx < checksLitCount;
                           return (
                             <div
                               key={item}
-                              className={`flex items-center gap-1 rounded-[7px] px-1.5 py-1 text-[9px] font-medium transition-all duration-200 ${
+                              className={`flex flex-1 items-center gap-2 rounded-[9px] px-2.5 py-2 text-[11px] font-medium transition-all duration-200 ${
                                 checked
                                   ? 'bg-[#111111] text-white'
-                                  : 'bg-white/55 text-[#4A3640]'
+                                  : 'bg-white/60 text-[#4A3640]'
                               }`}
                             >
                               <Check
-                                className={`h-2.5 w-2.5 shrink-0 ${
+                                className={`h-3.5 w-3.5 shrink-0 ${
                                   checked ? 'text-[#BDE46C]' : 'text-[#4A3640]/35'
                                 }`}
                                 strokeWidth={2.6}
@@ -568,14 +586,14 @@ export function HowItWorksDashboard() {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-[10.5px] text-[#8F8F8F]">
+                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] text-[#8F8F8F]">
                     Profile Evaluation Completed
                   </p>
                 </div>
 
                 <ArrowRight
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -right-2.5 top-1/2 z-10 hidden h-3.5 w-3.5 -translate-y-1/2 transition-colors lg:block ${
+                  className={`pointer-events-none absolute -right-3 top-1/2 z-10 hidden h-3.5 w-3.5 -translate-y-1/2 transition-colors lg:block ${
                     activeStage >= 3 ? 'text-[#7E9A74]' : 'text-white/25'
                   }`}
                   strokeWidth={2}
@@ -605,32 +623,32 @@ export function HowItWorksDashboard() {
                       jumpToStage(3);
                     }
                   }}
-                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-3.5 transition-all duration-300 ${
+                  className={`flex h-full w-full cursor-pointer flex-col justify-between rounded-[18px] border p-4 transition-all duration-300 sm:p-5 ${
                     activeStage === 3
                       ? 'border-[#7E9A74]/45 bg-[#7E9A74]/[0.05]'
                       : 'border-white/[0.08] bg-white/[0.025] hover:border-white/[0.16]'
                   }`}
                 >
-                  <div>
+                  <div className="flex flex-1 flex-col">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10.5px] font-medium tabular-nums text-[#A3A3A3]">
+                      <span className="text-[11px] font-medium tabular-nums text-[#A3A3A3]">
                         04 · Shortlist
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 text-[10px] font-medium ${
+                        className={`inline-flex items-center gap-1 text-[10.5px] font-medium ${
                           shortlistVisible ? 'text-[#9BB591]' : 'text-[#A3A3A3]'
                         }`}
                       >
-                        <Sparkles className="h-2.5 w-2.5" strokeWidth={2} />
+                        <Sparkles className="h-3 w-3" strokeWidth={2} />
                         {shortlistVisible ? 'Ready' : 'Queued'}
                       </span>
                     </div>
-                    <h3 className="mt-1 text-[14px] font-medium leading-[1.3] text-white">
+                    <h3 className="mt-1.5 text-[15px] font-medium leading-[1.3] text-white">
                       Shortlist &amp; Share Candidates.
                     </h3>
 
-                    {/* Compact Shortlisted Candidate Cards */}
-                    <div className="mt-3 flex flex-col gap-2">
+                    {/* Shortlisted Candidate Cards */}
+                    <div className="mt-4 flex flex-col gap-2.5">
                       {[CANDIDATES[0], CANDIDATES[1]].map((candidate, idx) => (
                         <div
                           key={candidate.id}
@@ -638,46 +656,49 @@ export function HowItWorksDashboard() {
                             background:
                               idx === 0 ? CARD_GRADIENTS.lime : CARD_GRADIENTS.pink,
                           }}
-                          className={`rounded-[12px] p-2.5 text-[#111111] transition-all duration-300 ${
+                          className={`rounded-[14px] p-3.5 text-[#111111] transition-all duration-300 ${
                             shortlistVisible
                               ? 'translate-y-0 opacity-100'
                               : 'translate-y-1 opacity-30'
                           }`}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex min-w-0 items-center gap-2">
+                          <div className="flex items-start justify-between gap-2.5">
+                            <div className="flex min-w-0 items-center gap-3">
                               <img
                                 src={candidate.photoUrl}
                                 alt={candidate.name}
-                                className="h-7 w-7 shrink-0 rounded-[7px] object-cover object-top grayscale"
+                                referrerPolicy="no-referrer"
+                                className="h-11 w-11 shrink-0 rounded-[10px] object-cover object-[50%_18%] grayscale contrast-[1.06]"
                               />
                               <div className="min-w-0">
-                                <p className="truncate text-[11px] font-semibold leading-tight">
+                                <p className="truncate text-[13.5px] font-semibold leading-tight tracking-[-0.02em] text-[#0D0D0D]">
                                   {candidate.name}
                                 </p>
-                                <p className="truncate text-[9.5px] text-[#2F3528]">
-                                  {candidate.role} · {candidate.experience}
+                                <p className="mt-0.5 truncate text-[11px] font-medium text-[#2A2E26]">
+                                  {candidate.role}
+                                </p>
+                                <p className="mt-0.5 truncate text-[10.5px] text-[#3B4035] tabular-nums">
+                                  {candidate.experience} · Portfolio reviewed
                                 </p>
                               </div>
                             </div>
-                            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[#BDE46C]">
-                              <Check className="h-3 w-3" strokeWidth={2.8} />
+                            <span
+                              aria-label="Shortlisted"
+                              className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[#BDE46C]"
+                            >
+                              <Check className="h-3.5 w-3.5" strokeWidth={2.8} />
                             </span>
                           </div>
-                          <div className="mt-1.5 flex items-center gap-1 text-[9px] font-medium text-[#2F3528]">
-                            <span className="rounded-full bg-white/70 px-1.5 py-0.5 text-[#111111]">
-                              {candidate.skills[0]}
-                            </span>
-                            <span className="rounded-full bg-white/70 px-1.5 py-0.5 text-[#111111]">
-                              Portfolio Ready
-                            </span>
-                          </div>
+
+                          <p className="mt-2.5 truncate border-t border-black/[0.1] pt-2 text-[10.5px] font-medium text-[#1E211C]/85">
+                            {candidate.skills.slice(0, 2).join(' · ')}
+                          </p>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <p className="mt-3 text-[10.5px] text-[#9BB591]">
+                  <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] text-[#9BB591]">
                     Shortlist Ready to Review
                   </p>
                 </div>
