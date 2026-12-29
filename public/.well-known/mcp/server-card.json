@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "name": "uxd-vault",
+  "title": "UXD Vault Recruitment Server",
+  "version": "1.0.0",
+  "description": "Read-only discovery and hiring inquiry metadata server for UXD Vault, a designer-focused recruitment agency serving India and Gulf countries.",
+  "homepage": "https://uxdvault.com/",
+  "contact": {
+    "email": "hello@uxdvault.com"
+  },
+  "serverInfo": {
+    "name": "uxd-vault-mcp",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://uxdvault.com/api/mcp"
+  },
+  "endpoint": "https://uxdvault.com/api/mcp",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_design_categories",
+      "description": "List UXD Vault's digital, product, creative, visual, and specialised design recruitment categories."
+    },
+    {
+      "name": "get_agency_info",
+      "description": "Return structured contact, regional coverage, process stages, and submission links for UXD Vault."
+    },
+    {
+      "name": "submit_hiring_inquiry",
+      "description": "Prepare a structured hiring inquiry for UXD Vault (company, role, experience, and contact email)."
+    }
+  ]
+}

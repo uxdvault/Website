@@ -229,7 +229,16 @@ export function HireModal({ open, initialRole = 'Product Design', onClose }: Hir
               shortlist.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+            <form
+              onSubmit={handleSubmit}
+              className="mt-6 space-y-4"
+              noValidate
+              {...({
+                toolname: 'submit_hiring_inquiry',
+                tooldescription:
+                  'Submit a hiring inquiry to UXD Vault to recruit portfolio-reviewed designers.',
+              } as Record<string, string>)}
+            >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-[12px] font-medium text-[#E5E5E5]">

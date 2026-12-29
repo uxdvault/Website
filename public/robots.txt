@@ -1,0 +1,6 @@
+# UXD Vault Crawler & AI Agent Policy
+User-agent: *
+Allow: /
+Content-Signal: search=yes, ai-train=no
+
+Sitemap: https://uxdvault.com/sitemap.xml

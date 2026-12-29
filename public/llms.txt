@@ -1,0 +1,33 @@
+# UXD Vault
+
+> Designer-focused recruitment agency connecting hiring teams across India and the Gulf countries with portfolio-reviewed Product, UI/UX, Web, Visual, Motion, and specialised design professionals.
+
+## Key Facts
+- **Website**: https://uxdvault.com/
+- **Email**: hello@uxdvault.com
+- **Focus**: Design roles exclusively (6,000+ design candidates)
+- **Regions**: India and Gulf countries (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman)
+- **Candidate Resume Submission**: https://forms.gle/NrugqyMoK3s7EbzbA
+- **Opportunities Channel (WhatsApp)**: https://whatsapp.com/channel/0029VbBgYUn2Jl84hEdz6l1H
+
+## Key Pages
+- [Home](https://uxdvault.com/): Overview of UXD Vault's portfolio-based design recruitment process, AI-native designers, 40+ design talent categories, and comparison with job boards and general recruiters.
+- [About UXD Vault](https://uxdvault.com/about): Mission, recruitment philosophy, and design-only specialization.
+- [Contact UXD Vault](https://uxdvault.com/contact): Direct hiring inquiries (hello@uxdvault.com), candidate resume submission, and WhatsApp opportunities channel.
+- [Terms of Service](https://uxdvault.com/terms): Website usage terms for hiring companies and designers.
+- [Privacy Policy](https://uxdvault.com/privacy): How UXD Vault handles inquiry and portfolio submission data.
+
+## Recruitment Process
+1. **Understand Your Hiring Needs**: Capture role expectations, experience level, skills, and team context.
+2. **Source & Review Design Talent**: Review resumes and portfolios from relevant design candidates.
+3. **Evaluate Their Design Work**: Audit case studies across portfolio quality, UX research, design thinking, visual & interaction craft, experience, and role suitability.
+4. **Shortlist & Share Candidates**: Deliver matched, portfolio-reviewed designers ready for interviews.
+
+## Design Talent Categories
+- **Digital & Product Design**: Product Designers, UI/UX Designers, UX Designers, UI Designers, Web Designers, Website Designers, UX Researchers, Interaction Designers, Design System Designers, Mobile App Designers, SaaS Product Designers, AI Product Designers, AI-Native Designers, UX Writers, Information Architects, Service Designers, Accessibility Designers, No-Code Designers.
+- **Creative, Visual & Specialised Design**: Graphic Designers, Visual Designers, Brand Identity Designers, Logo Designers, Motion Graphics Designers, 2D Animators, 3D Designers, Packaging Designers, Presentation Designers, Illustration Designers, Social Media Designers, Art Directors, Creative Directors, Industrial Designers, Product Designers – Physical Products, Interior Designers, Fashion Designers, Game UI Designers, Game Designers, Video Editors, Marketing Designers, Creative Strategists.
+
+## Machine-Readable Resources
+- [Markdown Homepage](https://uxdvault.com/index.md)
+- [Sitemap](https://uxdvault.com/sitemap.xml)
+- [MCP Server Card](https://uxdvault.com/.well-known/mcp/server-card.json)
