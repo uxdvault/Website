@@ -524,8 +524,8 @@ export function FeaturedDesignersSection({
                 </div>
 
                 {/* Middle: Vertical Headline */}
-                <div className="relative z-10 flex flex-1 items-center justify-center overflow-hidden py-4">
-                  <p className="max-h-[210px] truncate text-[12px] font-medium tracking-[0.01em] text-[#1D211F]/80 [writing-mode:vertical-rl] rotate-180 lg:text-[13px]">
+                <div className="relative z-10 flex flex-1 items-center justify-center py-2">
+                  <p className="whitespace-nowrap text-[11.5px] font-medium leading-none tracking-[0.01em] text-[#1D211F]/85 [writing-mode:vertical-rl] rotate-180 lg:text-[12.5px]">
                     {designer.portraitHeadline}
                   </p>
                 </div>
@@ -672,11 +672,6 @@ export function FeaturedDesignersSection({
             ))}
           </div>
         </div>
-
-        {/* Subtle Honest Note */}
-        <p className="mt-4 text-left text-[11.5px] text-[#858585] md:text-right">
-          Sample candidate profiles shown · Replace with verified candidate bios, company logos, and portfolio URLs.
-        </p>
       </div>
     </section>
   );

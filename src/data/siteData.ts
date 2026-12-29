@@ -65,6 +65,8 @@ export interface SampleOpportunity {
 }
 
 export const RESUME_SUBMIT_URL = 'https://forms.gle/NrugqyMoK3s7EbzbA';
+export const WHATSAPP_CHANNEL_URL =
+  'https://whatsapp.com/channel/0029VbBgYUn2Jl84hEdz6l1H';
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'For Companies', href: '#for-companies' },
