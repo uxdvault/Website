@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowRight,
@@ -21,6 +21,43 @@ import { RESUME_SUBMIT_URL } from '../data/siteData';
 
 const ALEX_PORTRAIT_URL =
   '/src/assets/images/alex_morgan_product_designer_1798465202447.jpg';
+
+const MASCOT_GUIDES: Record<
+  StageIndex,
+  {
+    src: string;
+    alt: string;
+    badge: string;
+    message: string;
+    cue: string;
+    animClass: string;
+  }
+> = {
+  0: {
+    src: '/src/assets/images/mascot_stage_welcome_1798544554224.jpg',
+    alt: 'UXD Vault guide mascot welcoming you to submit your resume and portfolio',
+    badge: 'Step 01 · Guide',
+    message: 'Welcome! Start by sharing your resume and portfolio link right above.',
+    cue: 'Resume Submission',
+    animClass: 'uxd-mascot-welcome',
+  },
+  1: {
+    src: '/src/assets/images/mascot_stage_audit_friendly_1798544580436.jpg',
+    alt: 'UXD Vault guide mascot attentively observing the profile audit process',
+    badge: 'Step 02 · Reviewing',
+    message: 'Observing your review — design leads evaluate each case study carefully.',
+    cue: 'Audit in Progress',
+    animClass: 'uxd-mascot-audit',
+  },
+  2: {
+    src: '/src/assets/images/mascot_stage_match_1798544553811.jpg',
+    alt: 'UXD Vault guide mascot smiling happily beside your matched opportunity',
+    badge: 'Step 03 · Matched',
+    message: 'Great fit found! Your profile is only shared after you approve.',
+    cue: 'Consent First',
+    animClass: 'uxd-mascot-match',
+  },
+};
 
 const CYCLE_DURATION_MS = 22500;
 const STAGE_2_START_MS = 7500;
@@ -120,9 +157,11 @@ function clamp01(value: number): number {
 }
 
 export function HowItWorksDashboard() {
+  const sectionRef = useRef<HTMLElement | null>(null);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [prefersReduced, setPrefersReduced] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -131,11 +170,31 @@ export function HowItWorksDashboard() {
       if (mq.matches) {
         setIsPlaying(false);
         setElapsedMs(3600);
+        setInView(true);
       }
     };
     sync();
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -188,8 +247,11 @@ export function HowItWorksDashboard() {
     setElapsedMs(STAGES[stage].startMs + 2600);
   };
 
+  const activeMascot = MASCOT_GUIDES[activeStage];
+
   return (
     <section
+      ref={sectionRef}
       id="how-it-works"
       aria-label="How It Works"
       className="relative scroll-mt-24 border-t border-[#202020] bg-[#080808] py-20 lg:py-28"
@@ -202,20 +264,21 @@ export function HowItWorksDashboard() {
 
       <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="mx-auto max-w-[700px] text-center">
+        <div className="mx-auto max-w-[760px] text-center">
           <p className="text-[11.5px] font-medium uppercase tracking-[0.18em] text-[#B8B8B8]">
             How It Works
           </p>
           <h2 className="mt-3 text-balance text-[32px] font-medium leading-[1.1] tracking-[-0.03em] text-white sm:text-[44px] lg:text-[50px]">
-            Your Journey to the Right{' '}
+            Your Next Opportunity Starts With{' '}
             <span className="font-serif text-[1.12em] font-normal italic text-[#E5E5E5]">
-              Design Opportunity
+              Your Portfolio
             </span>
             .
           </h2>
           <p className="mt-4 text-[15px] leading-[1.6] text-[#B8B8B8] sm:text-[16px]">
-            From submitting your profile to getting connected with relevant companies,
-            UXD Vault makes your design career journey simple and structured.
+            We don&apos;t simply forward resumes. We review your profile, evaluate your
+            design work and connect you with companies that match your skills and career
+            goals.
           </p>
         </div>
 
@@ -793,6 +856,65 @@ export function HowItWorksDashboard() {
                   </div>
                 </div>
               )}
+
+              {/* ===================== UXD VAULT MASCOT GUIDE (HOW IT WORKS ONLY) ===================== */}
+              <div
+                className={`mt-6 flex flex-col items-start justify-between gap-4 rounded-[20px] border border-white/[0.08] bg-[#0B0B0B]/85 px-4 py-3.5 transition-all duration-700 ease-out sm:flex-row sm:items-center sm:px-5 sm:py-4 ${
+                  inView || prefersReduced
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-4 opacity-0'
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-4">
+                  {/* Seamless Pure-Black 3D Mascot Stage */}
+                  <div className="relative h-16 w-16 shrink-0 sm:h-[74px] sm:w-[74px]">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-1 rounded-full opacity-25 blur-xl transition-colors duration-500"
+                      style={{ backgroundColor: currentStageMeta.dotColor }}
+                    />
+                    <div className="relative h-full w-full overflow-hidden rounded-[16px] bg-black">
+                      {([0, 1, 2] as StageIndex[]).map((stageId) => {
+                        const mascot = MASCOT_GUIDES[stageId];
+                        const isActive = activeStage === stageId;
+                        return (
+                          <img
+                            key={stageId}
+                            src={mascot.src}
+                            alt={isActive ? mascot.alt : ''}
+                            aria-hidden={!isActive}
+                            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
+                              isActive
+                                ? `opacity-100 ${mascot.animClass}`
+                                : 'pointer-events-none opacity-0'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Guide Copy */}
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#A5A69F]">
+                      <span
+                        className="h-1.5 w-1.5 rounded-full transition-colors duration-300"
+                        style={{ backgroundColor: currentStageMeta.dotColor }}
+                      />
+                      {activeMascot.badge}
+                    </span>
+                    <p className="mt-1 text-[13px] font-medium leading-[1.45] text-[#F6F8F1] sm:text-[13.5px]">
+                      {activeMascot.message}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Subtle Directional Cue to Current Stage */}
+                <span className="inline-flex shrink-0 items-center gap-1.5 self-end whitespace-nowrap rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-[#E5E5E5] sm:self-center">
+                  <span>{activeMascot.cue}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#A5A69F]" strokeWidth={1.9} />
+                </span>
+              </div>
             </div>
           </div>
         </div>

@@ -356,6 +356,51 @@
   will-change: transform;
 }
 
+@keyframes uxdMascotFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(1.6deg);
+  }
+}
+
+@keyframes uxdMascotObserve {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(2deg);
+  }
+}
+
+@keyframes uxdMascotCelebrate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  45% {
+    transform: translate3d(0, -7px, 0) scale(1.03);
+  }
+}
+
+.uxd-mascot-welcome {
+  animation: uxdMascotFloat 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.uxd-mascot-audit {
+  animation: uxdMascotObserve 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.uxd-mascot-match {
+  animation: uxdMascotCelebrate 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
 @keyframes uxdHeadlineEnter {
   0% {
     opacity: 0;
@@ -463,7 +508,10 @@
   .uxd-logo-row-4,
   .uxd-logo-row-5,
   .uxd-mobile-marquee-track,
-  .uxd-float-subtle {
+  .uxd-float-subtle,
+  .uxd-mascot-welcome,
+  .uxd-mascot-audit,
+  .uxd-mascot-match {
     animation: none;
     transform: none;
   }
