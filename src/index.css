@@ -484,6 +484,25 @@
   animation-play-state: paused;
 }
 
+.uxd-cat-track-ltr {
+  animation: uxdMarqueeLTR 68s linear infinite;
+  will-change: transform;
+}
+
+.uxd-cat-track-rtl {
+  animation: uxdMarqueeRTL 84s linear infinite;
+  will-change: transform;
+}
+
+.uxd-cat-row:hover .uxd-cat-track-ltr,
+.uxd-cat-row:hover .uxd-cat-track-rtl,
+.uxd-cat-row:focus-within .uxd-cat-track-ltr,
+.uxd-cat-row:focus-within .uxd-cat-track-rtl,
+.uxd-cat-row:active .uxd-cat-track-ltr,
+.uxd-cat-row:active .uxd-cat-track-rtl {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -511,8 +530,14 @@
   .uxd-float-subtle,
   .uxd-mascot-welcome,
   .uxd-mascot-audit,
-  .uxd-mascot-match {
+  .uxd-mascot-match,
+  .uxd-cat-track-ltr,
+  .uxd-cat-track-rtl {
     animation: none;
     transform: none;
+  }
+
+  .uxd-cat-row {
+    overflow-x: auto;
   }
 }

@@ -1,13 +1,12 @@
-import { useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
-  DESIGN_CATEGORIES,
   NAV_ITEMS,
   RESUME_SUBMIT_URL,
   type DesignCategoryId,
   type HeroCandidate,
 } from '../data/siteData';
 import { CompanyNetworkSection } from './CompanyNetworkSection';
+import { DesignCategoriesSection } from './DesignCategoriesSection';
 import { FeaturedDesignersSection } from './FeaturedDesignersSection';
 import { HowItWorksDashboard } from './HowItWorksDashboard';
 import { WhyUxdVault } from './WhyUxdVault';
@@ -26,13 +25,6 @@ export function PageSections({
   onOpenExplore,
   onSelectDesigner,
 }: PageSectionsProps) {
-  const [selectedCategory, setSelectedCategory] = useState<DesignCategoryId>('all');
-
-  const visibleCategories =
-    selectedCategory === 'all'
-      ? DESIGN_CATEGORIES
-      : DESIGN_CATEGORIES.filter((cat) => cat.id === selectedCategory);
-
   return (
     <div className="relative bg-[#080808]">
       {/* Hairline Divider */}
@@ -135,96 +127,8 @@ export function PageSections({
       {/* Featured Designers – Expanding Editorial Story Showcase */}
       <FeaturedDesignersSection onSelectDesigner={onSelectDesigner} />
 
-      {/* Design Categories */}
-      <section
-        id="categories"
-        aria-label="Design Categories"
-        className="scroll-mt-24 border-t border-[#202020] py-20 lg:py-24"
-      >
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#B8B8B8]">
-                Design Categories
-              </p>
-              <h2 className="mt-3 text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.028em] text-white sm:text-[40px]">
-                Specialists across every stage of{' '}
-                <span className="font-serif text-[1.1em] font-normal italic text-[#E5E5E5]">
-                  design craft
-                </span>
-                .
-              </h2>
-            </div>
-
-            {/* Interactive Monochrome Filter Tabs */}
-            <div className="uxd-carousel-scroll flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[#303030] bg-[#101010] p-1 md:w-fit">
-              {[
-                { id: 'all' as const, label: 'All' },
-                { id: 'product-design' as const, label: 'Product' },
-                { id: 'ui-ux-design' as const, label: 'UI/UX' },
-                { id: 'web-design' as const, label: 'Web' },
-                { id: 'visual-design' as const, label: 'Visual' },
-              ].map((tab) => {
-                const active = selectedCategory === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setSelectedCategory(tab.id)}
-                    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-colors sm:px-3.5 sm:text-[12px] ${
-                      active
-                        ? 'bg-white text-[#080808]'
-                        : 'text-[#B8B8B8] hover:text-white'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {visibleCategories.map((category) => (
-              <div
-                key={category.id}
-                className="flex flex-col justify-between rounded-[24px] border border-[#2A2A2A] bg-[#101010] p-7 transition-colors duration-200 hover:border-[#4A4A4A] sm:p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="text-[12px] font-medium tabular-nums text-[#E5E5E5]">
-                      {category.index}.
-                    </span>
-                    <span className="text-[12px] text-[#858585]">
-                      {category.typicalScope}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-white">
-                    {category.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#B8B8B8]">
-                    {category.summary}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#262626] pt-5">
-                  <p className="text-[12.5px] text-[#858585]">
-                    {category.roles.join(' · ')}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onOpenExplore('talent', category.id)}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap text-[12.5px] font-medium text-white transition-opacity hover:opacity-75"
-                  >
-                    <span>Browse</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Design Talent Categories – Two-Row Scrolling Showcase */}
+      <DesignCategoriesSection />
 
       {/* How It Works – Animated Candidate Dashboard */}
       <HowItWorksDashboard />
