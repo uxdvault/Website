@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
+import UXDVaultHeader from './components/UXDVaultHeader';
 import { HeroSection } from './components/HeroSection';
 import { PageSections } from './components/PageSections';
 import { InfoPage, type InfoRoute } from './components/InfoPages';
@@ -66,28 +67,35 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#080808] text-white">
-      <Navbar onOpenHire={() => handleOpenHire()} onOpenExplore={handleOpenExplore} />
-
+    <div className="min-h-screen bg-[#060705] text-white">
       {infoRoute ? (
-        <InfoPage
-          route={infoRoute}
-          onNavigateHome={() => navigateTo('/')}
-          onOpenHire={() => handleOpenHire()}
-        />
+        <>
+          <Navbar onOpenHire={() => handleOpenHire()} onOpenExplore={handleOpenExplore} />
+          <InfoPage
+            route={infoRoute}
+            onNavigateHome={() => navigateTo('/')}
+            onOpenHire={() => handleOpenHire()}
+          />
+        </>
       ) : (
-        <main>
-          <HeroSection
+        <>
+          <UXDVaultHeader
+            onOpenHire={() => handleOpenHire()}
+            onNavigate={navigateTo}
+          />
+          <main>
+            <HeroSection
             onOpenHire={() => handleOpenHire()}
             onOpenExplore={handleOpenExplore}
           />
-          <PageSections
-            onOpenHire={handleOpenHire}
-            onOpenExplore={handleOpenExplore}
-            onSelectDesigner={setSelectedCandidate}
-            onNavigate={navigateTo}
-          />
-        </main>
+            <PageSections
+              onOpenHire={handleOpenHire}
+              onOpenExplore={handleOpenExplore}
+              onSelectDesigner={setSelectedCandidate}
+              onNavigate={navigateTo}
+            />
+          </main>
+        </>
       )}
 
       <CandidateProfileModal

@@ -47,7 +47,7 @@ export function DynamicHeadline() {
   }, []);
 
   return (
-    <h1
+    <h2
       className="mt-6 max-w-[640px] text-[36px] font-medium leading-[1.06] tracking-[-0.032em] text-white sm:text-[50px] lg:text-[54px] xl:text-[64px]"
     >
       {/* Screen-reader friendly static version (avoids repeating every rotation) */}
@@ -99,6 +99,6 @@ export function DynamicHeadline() {
           </span>
         </span>
       </span>
-    </h1>
+    </h2>
   );
 }

@@ -27,8 +27,8 @@ export function HeroSection({
 
   return (
     <section
-      id="top"
-      aria-label="UXD Vault Recruitment Hero"
+      id="showcase"
+      aria-label="UXD Vault Talent Showcase"
       className="relative flex w-full items-center overflow-hidden bg-[#080808] pt-[84px] pb-14 sm:pt-[96px] sm:pb-16 lg:min-h-[min(100svh,840px)] lg:pt-[88px] lg:pb-12"
     >
       {/* Subtle Charcoal Tonal Gradient */}
